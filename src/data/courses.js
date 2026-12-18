@@ -1347,5 +1347,573 @@ export const courses = [
         ]
       }
     ]
+  },
+  {
+    "slug": "oracle",
+    "title": "Oracle DBA Course",
+    "short": "Oracle",
+    "description": "Learn Oracle Database from zero, the way a database administrator needs it: what it is, why businesses choose it, where it came from, how it works inside, and how to run it. Free video lessons, each also written out with pictures.",
+    "level": "Beginner to DBA",
+    "playlist": "https://www.youtube.com/@Freedomonownterms.official/videos",
+    "lessons": [
+      {
+        "n": 1,
+        "slug": "introduction",
+        "youtubeId": "TZA1XL6ulYY",
+        "uploaded": "2026-12-18T20:28:37Z",
+        "seconds": 1475,
+        "title": "Oracle Database Full Introduction: Why, History, Versions and Editions",
+        "description": "What a relational database is, what businesses need from one, why so many choose Oracle, where it came from, and how its versions, support, editions and cloud services work.",
+        "chapters": [
+          [
+            "0:00",
+            "Intro and today's plan"
+          ],
+          [
+            "1:42",
+            "What is a database?"
+          ],
+          [
+            "2:15",
+            "Where data comes from (ETL)"
+          ],
+          [
+            "2:49",
+            "Database vs DBMS"
+          ],
+          [
+            "3:14",
+            "Structured and unstructured data"
+          ],
+          [
+            "3:39",
+            "Life before relational databases"
+          ],
+          [
+            "4:09",
+            "Relational databases and keys"
+          ],
+          [
+            "4:39",
+            "SQL basics and command families"
+          ],
+          [
+            "5:34",
+            "PL/SQL"
+          ],
+          [
+            "6:03",
+            "The wish list"
+          ],
+          [
+            "6:40",
+            "OLTP and OLAP"
+          ],
+          [
+            "7:09",
+            "ACID: all or nothing"
+          ],
+          [
+            "7:41",
+            "Read consistency"
+          ],
+          [
+            "8:27",
+            "Security"
+          ],
+          [
+            "8:56",
+            "Scale: RAC"
+          ],
+          [
+            "9:18",
+            "High availability: Data Guard"
+          ],
+          [
+            "9:44",
+            "Backups and point-in-time recovery: RMAN"
+          ],
+          [
+            "10:13",
+            "Logical and physical backups"
+          ],
+          [
+            "10:38",
+            "Flashback"
+          ],
+          [
+            "11:00",
+            "Oracle Support"
+          ],
+          [
+            "11:30",
+            "Why Oracle ticks every box"
+          ],
+          [
+            "11:55",
+            "The trade-off: cost"
+          ],
+          [
+            "12:23",
+            "History: from a research paper to a company"
+          ],
+          [
+            "13:28",
+            "The first versions"
+          ],
+          [
+            "13:53",
+            "Written in C: runs almost anywhere"
+          ],
+          [
+            "14:16",
+            "Early trust"
+          ],
+          [
+            "14:40",
+            "Oracle7 to 10g"
+          ],
+          [
+            "15:11",
+            "11g, 12c, 19c, 23ai and 26ai"
+          ],
+          [
+            "15:44",
+            "What i, g, c and ai mean"
+          ],
+          [
+            "16:08",
+            "Oracle, the company"
+          ],
+          [
+            "16:37",
+            "Still number one in popularity"
+          ],
+          [
+            "17:05",
+            "Version numbers and release updates"
+          ],
+          [
+            "17:45",
+            "Long-term and innovation releases"
+          ],
+          [
+            "18:10",
+            "How long is 19c supported?"
+          ],
+          [
+            "18:35",
+            "Editions"
+          ],
+          [
+            "19:12",
+            "Oracle Database Free"
+          ],
+          [
+            "19:34",
+            "Paid options and licensing"
+          ],
+          [
+            "20:29",
+            "Oracle in the cloud and Autonomous Database"
+          ],
+          [
+            "21:28",
+            "Tools you will meet"
+          ],
+          [
+            "21:52",
+            "Interview tip"
+          ],
+          [
+            "22:21",
+            "Coming from PostgreSQL?"
+          ],
+          [
+            "22:44",
+            "What an Oracle DBA does"
+          ],
+          [
+            "23:12",
+            "How to start"
+          ],
+          [
+            "23:40",
+            "Recap"
+          ]
+        ],
+        "sections": [
+          {
+            "label": "Welcome",
+            "heading": "Hello, and welcome!",
+            "text": "Hi, hello everyone, and welcome! This is the start of our Oracle Database series. I'm really glad you're here. If you've ever wondered what Oracle Database is, why the biggest banks, airlines and phone companies trust it with their most important data, and what an Oracle database administrator actually does, this video is for you. So grab a cup of tea or coffee, because we're going to take our time and explain everything simply, step by step, with lots of everyday examples."
+          },
+          {
+            "label": "Today's plan",
+            "heading": "Six stops on today's journey",
+            "text": "Here's our plan for today. First, we'll understand what a database is, and what relational means. Then we'll go through the wish list that every serious business has for its database, one item at a time, and see how Oracle meets it. After that, we'll travel through almost fifty years of Oracle history, see how it grew, and how its versions and support work. Then we'll look at the editions, the cloud and the tools. And finally, what an Oracle database administrator actually does, and how you can start. Let's begin.",
+            "image": "/courses/oracle/introduction/02.webp"
+          },
+          {
+            "label": "Who this is for",
+            "heading": "Freshers, developers and other database administrators",
+            "text": "Who is this video for? If you're a fresher starting your career in databases, this is a perfect first step. If you're a developer who writes SQL every day, but has never looked behind the database, welcome. And if you already know another database, like PostgreSQL, SQL Server or MySQL, you'll find plenty of familiar ideas here, just with Oracle's names. No prior Oracle knowledge is needed.",
+            "caption": "No prior Oracle knowledge needed."
+          },
+          {
+            "label": "Where serious data lives",
+            "heading": "Where serious data lives",
+            "text": "Before we start, here's why Oracle matters. When you tap your card in a shop, book a flight, or pay your phone bill, there's a good chance that, somewhere behind the scenes, an Oracle database is recording it. Banks, airlines, telecom companies and governments have used Oracle for decades, for the systems that simply cannot stop. And every one of those databases needs people who understand it. That could be you.",
+            "image": "/courses/oracle/introduction/04.webp"
+          },
+          {
+            "label": "First things first",
+            "heading": "A database stores organised data",
+            "text": "Let's start at the very beginning. What is a database? Imagine a small hotel that keeps its bookings on scraps of paper. Room 12, Kim, maybe paid. Room 12 again, Tom, question mark. It works for a few days, and then it becomes chaos. Two guests in one room, a lost deposit, nobody sure who has paid. Now put the same bookings into a table, with a column for the guest, the room and the number of nights. Suddenly everything is clear, and you can search it in a second. That's a database: a place where we keep organised data, with a clear format and a clear meaning.",
+            "image": "/courses/oracle/introduction/05.webp",
+            "caption": "Clear format, clear meaning, easy to search."
+          },
+          {
+            "label": "Where data comes from",
+            "heading": "From raw data to Extract, Transform, Load",
+            "text": "But data rarely arrives neatly. Think of an airline. The airport check-in desks produce passenger lists. The website takes online bookings in its own format. The mobile app records seat changes in yet another. Put it all together and you get raw data: mixed, messy, and full of duplicates and gaps. A data team cleans it up in three steps. They extract the useful part, transform it into one clean format, and load it into the database. That's called ETL. It's a lot like a lost-luggage office: everything that comes in is sorted, labelled, and put where it can be found.",
+            "image": "/courses/oracle/introduction/06.webp",
+            "caption": "The useful part is extracted, reshaped and loaded."
+          },
+          {
+            "label": "Database vs DBMS",
+            "heading": "The data vs the software",
+            "text": "Let's clear up two words that people often mix up. The database is the organised data itself: the tables and the rows inside them. The database management system, or DBMS, is the software that stores that data, protects it, and answers your questions about it. Oracle Database is a database management system. So is PostgreSQL, and so is SQL Server. When people say, we run Oracle, they mean this software, managing their data.",
+            "caption": "Database = the data. DBMS = the software that manages it."
+          },
+          {
+            "label": "Two kinds of data",
+            "heading": "Structured vs unstructured data",
+            "text": "Data comes in two broad kinds. Structured data fits neatly into rows and columns: customers, payments, bookings, stock levels. Unstructured data is everything else: photos, emails, scanned documents and long free text. Oracle is a relational database, so it truly shines with structured data. Modern versions can also store documents, JSON, and even the vectors used by artificial intelligence, but tables are its home ground.",
+            "image": "/courses/oracle/introduction/08.webp"
+          },
+          {
+            "label": "Life before relational",
+            "heading": "Before relational: easy to break",
+            "text": "To understand why Oracle was such a big deal, picture life before relational databases. In the 1960s and 1970s, data was mostly kept in files, or in databases shaped like a tree. Every program had to know the exact path to its data, step by step. If someone changed the layout of one file, many programs broke. And asking a new question, like, which customers in Lisbon spent more than $1,000, could mean weeks of new programming. Businesses wanted something much more flexible.",
+            "image": "/courses/oracle/introduction/09.webp",
+            "caption": "Every program knew the exact path to its data."
+          },
+          {
+            "label": "Relational databases",
+            "heading": "Tables linked by keys",
+            "text": "The relational database fixed this. Data lives in tables. Each row is one record, like one customer, and each column is one piece of information, like the city. Tables are linked by keys. Here, every customer has a unique ID, called the primary key. The orders table stores that same ID in a column called a foreign key. So we can tell that Tom Berg in Oslo placed two orders, without copying his name and city into every order. Store each fact once, and link it. That's the relational idea.",
+            "image": "/courses/oracle/introduction/10.webp",
+            "caption": "Store each fact once, and link it."
+          },
+          {
+            "label": "Talking to the database",
+            "heading": "SQL: say what, not how",
+            "text": "How do we talk to a relational database? With SQL, the Structured Query Language. It's an international standard, so the basics work in Oracle, PostgreSQL and SQL Server alike. Look at this query. Select the guest and the room, from the bookings table, where the nights are more than two. Notice something lovely about SQL: you only say what you want. You never say how to find it. Working that out is the database's job.",
+            "image": "/courses/oracle/introduction/11.webp",
+            "caption": "An international standard used by every relational database."
+          },
+          {
+            "label": "SQL command families",
+            "heading": "DDL, DML, DCL, TCL and SELECT",
+            "text": "SQL commands come in a few families. Data definition language, or DDL, creates and changes structures, like CREATE TABLE and ALTER TABLE. Data manipulation language, or DML, changes the rows, with INSERT, UPDATE and DELETE. Data control language, or DCL, gives and takes away permissions, with GRANT and REVOKE. Transaction control, with COMMIT and ROLLBACK, saves or cancels your changes. And SELECT reads the data. You'll use all of them as an Oracle database administrator.",
+            "caption": "Create, change, control, commit, and read."
+          },
+          {
+            "label": "SQL and PL/SQL",
+            "heading": "SQL asks. PL/SQL programs.",
+            "text": "Oracle also has its own programming language on top of SQL, called PL/SQL. With plain SQL, you ask one question at a time. With PL/SQL, you can write whole programs that live inside the database: loops, conditions, error handling, and stored procedures that an application can call by name. Many banking and billing systems have thousands of lines of PL/SQL at their heart. As a database administrator, you'll read it, troubleshoot it, and sometimes tune it.",
+            "caption": "Oracle's own language for code that runs inside the database."
+          },
+          {
+            "label": "Part two",
+            "heading": "Part two: the wish list",
+            "text": "So now we know what a relational database is. But there are hundreds of databases out there. Why do so many big companies choose Oracle for their most important systems? To answer that, let's put ourselves in the shoes of a large bank, and write down everything it needs from a database."
+          },
+          {
+            "label": "The wish list",
+            "heading": "The wish list, part one",
+            "text": "Here's the first half of the wish list. The database must be relational, with tables and SQL. It must handle OLTP, meaning live, day-to-day transactions. It must also handle OLAP, meaning analytics on years of history. And every transaction must be all or nothing, which database people call ACID. Let's look at each one.",
+            "image": "/courses/oracle/introduction/15.webp"
+          },
+          {
+            "label": "Two kinds of work",
+            "heading": "OLTP and OLAP",
+            "text": "OLTP stands for online transaction processing. That's paying for a coffee, booking a seat, topping up a phone: millions of small, fast changes, every single one of which must be correct. OLAP stands for online analytical processing. That's a manager asking, which city sold the most last year, and how does it compare with five years ago? Few questions, but each one reads huge amounts of history. A bank needs both, and Oracle is built to do both, often in the same database.",
+            "image": "/courses/oracle/introduction/16.webp",
+            "caption": "Many fast changes, and big questions on history."
+          },
+          {
+            "label": "All or nothing",
+            "heading": "ACID: all or nothing",
+            "text": "Now, all or nothing. Imagine Kim sends $500 to Tom. That's two steps: take the money from Kim's account, and add it to Tom's. What if the power fails right in the middle? A serious database follows four rules. Atomic: both steps happen, or neither does. Consistent: the rules of the data are never broken. Isolated: nobody sees a half-finished transfer. And durable: once the transfer is committed, it's saved, even if the server crashes one second later. Together, these are the ACID rules, and Oracle follows them strictly.",
+            "image": "/courses/oracle/introduction/17.webp",
+            "caption": "Atomic, Consistent, Isolated, Durable."
+          },
+          {
+            "label": "Readers and writers",
+            "heading": "Readers never block writers",
+            "text": "Oracle adds a quiet strength here, called read consistency. In Oracle, people reading data never block people changing it, and people changing data never block people reading it. If a report starts at ten o'clock, it sees the data exactly as it was at ten o'clock, even while hundreds of updates happen during the report. That's a big reason Oracle can run busy transactions and long reports at the same time.",
+            "caption": "Each query sees the data as it was when it started."
+          },
+          {
+            "label": "The wish list",
+            "heading": "The wish list, part two",
+            "text": "Here's the second half of the wish list. Security, to keep customers' data safe. Scale, so the database can grow with the business. High availability, so it never stops. Disaster recovery, to survive losing a whole data centre. Backups and point-in-time recovery, to undo a costly mistake. And support, someone to call, day or night, when things go wrong. Let's go through these too.",
+            "image": "/courses/oracle/introduction/19.webp"
+          },
+          {
+            "label": "Security",
+            "heading": "Security in layers",
+            "text": "First, security, in layers. Every user gets only the privileges they need, usually through roles. Auditing records who did what, and when. Transparent Data Encryption, or TDE, encrypts the data files, so a stolen disk is just noise. And Database Vault can stop even powerful administrators from reading sensitive business data. Banks and hospitals must prove all of this to auditors, and Oracle gives them the tools. Some of these layers are paid extras, and we'll come back to that.",
+            "image": "/courses/oracle/introduction/20.webp",
+            "caption": "Roles, auditing, encryption and Database Vault."
+          },
+          {
+            "label": "Scale",
+            "heading": "RAC: many servers, one database",
+            "text": "Next, scale. What happens when one server isn't enough? Oracle Real Application Clusters, which everyone calls RAC, lets several servers open the same database at the same time. Users are spread across all of them, so you get more power by adding servers. And if one server fails, the others carry on. Think of a supermarket with several checkouts. If one till breaks, the queue moves to the others, and the shop stays open.",
+            "image": "/courses/oracle/introduction/21.webp",
+            "caption": "More power, and no single server to fail."
+          },
+          {
+            "label": "High availability",
+            "heading": "Data Guard: a standby copy, kept in step",
+            "text": "Then, high availability and disaster recovery. With Oracle Data Guard, you keep a standby copy of the database, often in another city. Here, the primary is in Frankfurt and the standby is in Dublin. Every change made on the primary is recorded, shipped to the standby, and applied there, continuously. If Frankfurt has a fire or a flood, the database administrator switches the application over to Dublin. Instead of losing days, the business is back in minutes.",
+            "image": "/courses/oracle/introduction/22.webp",
+            "caption": "Every change shipped and applied, all the time."
+          },
+          {
+            "label": "Point-in-time recovery",
+            "heading": "RMAN: back up, restore, recover",
+            "text": "Now, backups. Oracle comes with its own backup tool, called Recovery Manager, or RMAN. A common plan is a full backup on Sunday, and smaller incremental backups that only copy the changes, on the other days. Now imagine someone drops an important table on Thursday at 11:00. With RMAN, the database administrator restores the backups and replays the saved changes, right up to 10:59, one minute before the mistake. That's point-in-time recovery.",
+            "image": "/courses/oracle/introduction/23.webp",
+            "caption": "Point-in-time recovery: right up to before the mistake."
+          },
+          {
+            "label": "Two kinds of backup",
+            "heading": "Logical and physical backups",
+            "text": "There are two kinds of backup. A logical backup, made with Oracle Data Pump, saves tables and rows as an export file. It's portable, and great for copying one schema to another database. A physical backup, made with RMAN, copies the database files themselves, and it's what you use to recover a whole database to any minute. Most companies use both: physical backups for disaster recovery, and logical exports for moving and refreshing data.",
+            "image": "/courses/oracle/introduction/24.webp",
+            "caption": "Data Pump exports, and RMAN backups."
+          },
+          {
+            "label": "Undo a mistake",
+            "heading": "Flashback: an undo button",
+            "text": "And for smaller mistakes, there's Flashback. Say someone deletes the wrong rows from a customer table. Instead of restoring a whole database, you can ask Oracle to show you that table as it was fifteen minutes ago, and put the missing rows back. You can even bring a dropped table back from the recycle bin. It's like an undo button for the database. It has saved many database administrators on a bad day.",
+            "image": "/courses/oracle/introduction/25.webp",
+            "caption": "See or restore data as it was a few minutes ago."
+          },
+          {
+            "label": "Support",
+            "heading": "Someone to call for help",
+            "text": "The last wish is support. When a bank's payment system is down at three in the morning, it needs someone to call. With Oracle, that's Oracle itself. The database administrator opens a service request on Oracle's support website and chooses a severity. Severity 1 means production is down, and it's worked on around the clock. The same website gives you patches and thousands of knowledge articles. This support is a yearly contract, and it's a big part of why large companies feel safe with Oracle.",
+            "image": "/courses/oracle/introduction/26.webp",
+            "caption": "Service requests, patches and knowledge articles."
+          },
+          {
+            "label": "The answer",
+            "heading": "Oracle ticks every box",
+            "text": "So let's check the list. Relational, with SQL and PL/SQL: yes. Transactions and analytics: yes. ACID and read consistency: yes. Strong security: yes. Scale, high availability, disaster recovery and point-in-time recovery, with RAC, Data Guard, RMAN and Flashback: yes. And support from one company: yes. Oracle ticks every box. That's why it became the default choice for critical systems.",
+            "image": "/courses/oracle/introduction/27.webp",
+            "caption": "The catch: it is not cheap."
+          },
+          {
+            "label": "The honest part",
+            "heading": "Powerful, but not cheap",
+            "text": "Here's the trade-off. Oracle is not cheap. Licences and yearly support can cost a large company millions of dollars. For a critical payment system, many companies decide the features, the track record and the support are worth it. Others, with simpler needs, choose a free database like PostgreSQL, and some move part of their systems from Oracle to PostgreSQL to save money. On this channel we cover both, because a good database administrator understands both sides.",
+            "image": "/courses/oracle/introduction/28.webp",
+            "caption": "A good database administrator understands both sides."
+          },
+          {
+            "label": "Part three",
+            "heading": "Part three: the history",
+            "text": "So that's why companies choose Oracle. Now let's go back in time. How did a small company in California build the database that runs so much of the world? The story starts not with a product, but with a research paper."
+          },
+          {
+            "label": "Where it started",
+            "heading": "From a research paper to a company",
+            "text": "In 1970, a researcher at IBM called Edgar Codd published a paper describing the relational model: keep data in tables, and ask questions with a simple language. IBM started a research project called System R to try the idea out. Meanwhile, in 1977, three engineers in California, Larry Ellison, Bob Miner and Ed Oates, started a small company called Software Development Laboratories. They read about this work and decided to build a relational database and sell it, before anyone else could.",
+            "image": "/courses/oracle/introduction/30.webp",
+            "caption": "Codd's relational model, 1970. SDL founded, 1977."
+          },
+          {
+            "label": "The name",
+            "heading": "Why is it called Oracle?",
+            "text": "Where does the name Oracle come from? Before starting the company, Ellison had worked on a project with that code name, and the name stuck. The company itself was renamed a few times, to Relational Software, then Oracle Systems, and finally Oracle Corporation. Today the product and the company share the same name, which is why people simply say, we run Oracle.",
+            "caption": "The code name of an earlier project."
+          },
+          {
+            "label": "The first versions",
+            "heading": "1979: Oracle Version 2",
+            "text": "In 1979, they released Oracle Version 2, one of the first commercial SQL databases you could buy. Here's a fun fact: there never was a Version 1 on sale. Calling it Version 2 simply sounded more mature. In 1983, Version 3 was rewritten in the C language. Version 4, in 1984, added read consistency. And Version 6, in 1988, brought row-level locking and the first PL/SQL.",
+            "image": "/courses/oracle/introduction/32.webp",
+            "caption": "There was never a Version 1 on sale."
+          },
+          {
+            "label": "Runs almost anywhere",
+            "heading": "Written in C: runs almost anywhere",
+            "text": "That rewrite in C turned out to be a masterstroke. In the 1980s, companies used many different kinds of computers: mainframes, minicomputers, Unix servers, and later PCs. Most software ran on only one of them. Because Oracle was written in C, it could be moved to almost any machine. So a company could change its computers and keep its database. That freedom won Oracle a huge number of customers.",
+            "image": "/courses/oracle/introduction/33.webp",
+            "caption": "Change your computer, keep your database."
+          },
+          {
+            "label": "Early trust",
+            "heading": "Trust, one system at a time",
+            "text": "Of course, nobody trusts a new database overnight. Oracle's early customers included government and military organisations, who needed to share data across different computers. Each successful project became a reference for the next customer. The company went public in 1986, and by the end of the eighties it had become one of the biggest database companies in the world. Trust was built the slow way: one working system at a time.",
+            "caption": "Oracle went public in 1986."
+          },
+          {
+            "label": "Growing up",
+            "heading": "Oracle7 to 10g",
+            "text": "Through the nineties, Oracle grew up fast. Oracle7, in 1992, added stored procedures, triggers and integrity rules inside the database. Oracle8i, in 1999, was made for the internet era, and even let you run Java inside the database. Oracle9i, in 2001, introduced Real Application Clusters and Data Guard. And Oracle 10g, in 2003, brought grid computing, and many of the automatic tools that database administrators still use every day.",
+            "image": "/courses/oracle/introduction/35.webp",
+            "caption": "Procedures, the internet, RAC, Data Guard and automation."
+          },
+          {
+            "label": "The modern releases",
+            "heading": "11g, 12c, 19c and 26ai",
+            "text": "Then came the modern releases. Oracle 11g, in 2007, added more automation. Oracle 12c, in 2013, introduced multitenant, where one container database can hold many smaller databases. Oracle 19c, in 2019, became the long-term release that most companies still run today. Then came 23ai. And in October 2025, Oracle announced Oracle AI Database 26ai, which replaces 23ai as the newest long-term release.",
+            "image": "/courses/oracle/introduction/36.webp",
+            "caption": "26ai replaced 23ai in October 2025."
+          },
+          {
+            "label": "Those letters",
+            "heading": "i, g, c and ai",
+            "text": "You may wonder about those little letters after the numbers. Each one follows the big idea of its time. The \"i\" in 8i and 9i stood for internet. The \"g\" in 10g and 11g stood for grid computing. The \"c\", from 12c up to 21c, stood for cloud. And today, \"ai\", in 23ai and 26ai, stands for artificial intelligence, with features like vector search built into the database.",
+            "image": "/courses/oracle/introduction/37.webp",
+            "caption": "Internet, grid, cloud, artificial intelligence."
+          },
+          {
+            "label": "Oracle, the company",
+            "heading": "Oracle, the company, today",
+            "text": "Over the years, Oracle the company became much more than a database. It bought business software makers, so today it sells applications for finance, human resources and supply chains. In 2010 it bought Sun Microsystems, so it now owns Java, and also MySQL, another very popular database. It builds Exadata machines, where hardware and software are designed together for the database. And it runs its own cloud. But the database is where it all began.",
+            "image": "/courses/oracle/introduction/38.webp",
+            "caption": "Database, MySQL, Java, applications, cloud and Exadata."
+          },
+          {
+            "label": "Popularity",
+            "heading": "Still number one in popularity",
+            "text": "How popular is Oracle today? The DB-Engines website ranks more than 400 database systems by how much people search for them, talk about them and hire for them. In 2026, Oracle is still number one, followed by MySQL, SQL Server and PostgreSQL. Popularity isn't the same as quality, and PostgreSQL is the one growing fastest. But it tells you something important for your career: Oracle skills are still in very high demand.",
+            "image": "/courses/oracle/introduction/39.webp",
+            "caption": "DB-Engines ranking, September 2026."
+          },
+          {
+            "label": "Part four",
+            "heading": "Part four: versions and support",
+            "text": "So we know where Oracle came from. Next, a very practical topic for every Oracle database administrator: how versions and patches work, and how long each version is supported."
+          },
+          {
+            "label": "Version numbers",
+            "heading": "Release.Release Update",
+            "text": "How do you read an Oracle version number? Since 2018, Oracle names each release after a year. That's why the version after 12c was 18c, then 19c. A number like 19.27 means release 19, Release Update 27. Oracle publishes a new release update every quarter, in January, April, July and October, full of bug fixes and security fixes. Applying them, called patching, is a regular part of a database administrator's job.",
+            "image": "/courses/oracle/introduction/41.webp",
+            "caption": "A new Release Update every quarter."
+          },
+          {
+            "label": "Two kinds of release",
+            "heading": "Long-term vs innovation",
+            "text": "Oracle has two kinds of release. Long-term releases get many years of support, and they're what companies run in production: 11g Release 2, 12.2, 19c, and now 26ai. Innovation releases, like 18c and 21c, bring new features early, but are supported for a much shorter time. They're great for trying new ideas, but most companies wait for the next long-term release before moving their important systems.",
+            "image": "/courses/oracle/introduction/42.webp",
+            "caption": "Production systems usually run a long-term release."
+          },
+          {
+            "label": "How long is 19c supported?",
+            "heading": "19c: supported to 2029",
+            "text": "Since 19c is everywhere, how long will it be supported? Oracle extended its dates in 2025. Premier support now runs to the end of 2029, and paid extended support runs to the end of 2032. So if you learn 19c today, that knowledge will be useful for years. But companies are already planning upgrades to 26ai, and upgrade projects are a big source of work for database administrators.",
+            "image": "/courses/oracle/introduction/43.webp",
+            "caption": "Extended Support, a paid extra, to the end of 2032."
+          },
+          {
+            "label": "Part five",
+            "heading": "Part five: editions and cloud",
+            "text": "Now, which Oracle do you actually install, and how is it paid for? Let's look at the editions, the licences and the cloud."
+          },
+          {
+            "label": "Editions",
+            "heading": "Enterprise, Standard and Free",
+            "text": "Oracle Database comes in three main editions. Enterprise Edition has every feature, and it's what most large companies run. Standard Edition 2 has the core features at a lower price, but it's limited to servers with at most two processor sockets. And there's a free edition, called Oracle Database Free, which replaced the older Express Edition. The important thing is that underneath, it's the same database engine. The SQL you learn on the free edition is the same SQL that runs at a bank.",
+            "image": "/courses/oracle/introduction/45.webp",
+            "caption": "Same core database engine underneath."
+          },
+          {
+            "label": "Learn at home",
+            "heading": "Oracle Database Free",
+            "text": "Oracle Database Free is perfect for learning. It's free to download and use, with some limits: up to two CPU threads, two gigabytes of memory, and twelve gigabytes of your own data. That's plenty for practice. You can install it on a Linux virtual machine, or run it in a container on your laptop, and in a few minutes you're typing your first queries. We'll do exactly that in an upcoming video.",
+            "image": "/courses/oracle/introduction/46.webp",
+            "caption": "2 CPU threads, 2 GB memory, 12 GB of data."
+          },
+          {
+            "label": "Paid options",
+            "heading": "Some features are paid options",
+            "text": "Here's something that surprises many beginners. With Enterprise Edition, several famous features are paid options, bought on top. Real Application Clusters is an option. So is Partitioning, which splits huge tables into smaller pieces. So is Active Data Guard, which lets you read from the standby. And so are the Diagnostics and Tuning packs. It's like buying a car, and then paying extra for the sunroof and the navigation. A good database administrator always checks what the company has licensed before using a feature.",
+            "image": "/courses/oracle/introduction/47.webp",
+            "caption": "Check what is licensed before you use it."
+          },
+          {
+            "label": "Licences",
+            "heading": "Processor or Named User Plus",
+            "text": "How is Oracle licensed? There are two common ways. Processor licensing counts the CPU cores of the server, and then any number of users can connect. Named User Plus counts the people, and devices, who use the database, which can be cheaper for small teams. On top of the licence, the yearly support contract is usually around a fifth of the licence price. The rules are detailed and they change, so always check Oracle's current documents.",
+            "image": "/courses/oracle/introduction/48.webp",
+            "caption": "Plus a yearly support contract."
+          },
+          {
+            "label": "In the cloud",
+            "heading": "Oracle in the cloud",
+            "text": "Oracle doesn't only run in your own data centre. Oracle has its own cloud, called Oracle Cloud Infrastructure, or OCI. There, you can rent Oracle databases by the hour, including Autonomous Database, and Exadata. And today you can also run Oracle databases inside other clouds, through services like Oracle Database at Azure, at Amazon Web Services and at Google Cloud. Many companies run a mix: some databases on their own servers, and some in the cloud.",
+            "image": "/courses/oracle/introduction/49.webp",
+            "caption": "OCI, Exadata, and Oracle Database@ other clouds."
+          },
+          {
+            "label": "Autonomous Database",
+            "heading": "Routine work automated, not the thinking",
+            "text": "Autonomous Database deserves a moment. Oracle describes it as self-driving, self-securing and self-repairing. It tunes itself, applies patches itself, and protects its own uptime. So, will database administrators disappear? Not at all. The routine work gets automated. But someone still has to design the data, choose the right service, secure access, plan migrations, control costs, and work out why a business report is slow. The job moves up, from routine work to real engineering.",
+            "image": "/courses/oracle/introduction/50.webp",
+            "caption": "Self-driving, self-securing, self-repairing."
+          },
+          {
+            "label": "Your toolbox",
+            "heading": "Tools you will meet",
+            "text": "Let's meet the tools you'll use. SQL*Plus is the classic command-line tool, and it's on every Oracle server. SQLcl is a modern command-line tool with handy extras. SQL Developer is a free graphical tool, great for browsing tables and running scripts. Enterprise Manager watches many databases from one screen. RMAN handles backup and recovery. And Data Pump exports and imports data.",
+            "image": "/courses/oracle/introduction/51.webp",
+            "caption": "SQL*Plus, SQLcl, SQL Developer, Enterprise Manager, RMAN, Data Pump."
+          },
+          {
+            "label": "Interview tip",
+            "heading": "\"Tell us about Oracle\"",
+            "text": "A quick interview tip. Sometimes an interviewer will simply say: tell us what you know about Oracle. That's your chance. Say that it's a relational database, first sold in 1979, trusted for critical systems like payments, bookings and billing. Mention its strengths: ACID transactions, read consistency, RAC, Data Guard, RMAN and Flashback. Then mention the editions, the long-term releases 19c and 26ai, and the cloud. Short, clear and confident.",
+            "image": "/courses/oracle/introduction/52.webp",
+            "caption": "Relational, trusted, highly available, and long-term releases."
+          },
+          {
+            "label": "Coming from PostgreSQL?",
+            "heading": "Familiar ideas, new names",
+            "text": "If you've watched our PostgreSQL series, here's a quick map. Oracle's redo logs do the same job as PostgreSQL's write-ahead log. Data Guard is like streaming replication. RMAN is like pg_basebackup, or pgBackRest. SQL*Plus is like psql. The ideas are familiar. Mostly, the names change. Learn one database deeply, and the next one becomes much easier.",
+            "image": "/courses/oracle/introduction/53.webp",
+            "caption": "Learn one deeply, and the other gets easier."
+          },
+          {
+            "label": "The job",
+            "heading": "What an Oracle database administrator does",
+            "text": "So what does an Oracle database administrator actually do? They install Oracle, and apply the quarterly patches. They take backups, and test that they really restore. They tune slow queries. They secure users and access. They monitor space, alerts and logs, so problems are fixed before anyone notices. And they keep the database running with RAC and Data Guard, on their own servers or in the cloud. In one sentence: the database administrator is the guardian of the company's data.",
+            "image": "/courses/oracle/introduction/54.webp",
+            "caption": "Patch, back up, tune, secure, monitor, keep it up."
+          },
+          {
+            "label": "How to start",
+            "heading": "Practise, break things, fix them",
+            "text": "So how do you start learning? Install Oracle Database Free on a Linux virtual machine, or in a container on your laptop. Connect with SQL*Plus or SQLcl. Create a few tables and users, and practise every day. Take a backup with RMAN, drop a table, and recover it. Break things on purpose, and fix them. And keep the official documentation open at docs.oracle.com. Hands-on practice is what turns these ideas into real skill.",
+            "image": "/courses/oracle/introduction/55.webp",
+            "caption": "Oracle Database Free, SQL*Plus and the official docs."
+          },
+          {
+            "label": "Recap",
+            "heading": "Let's recap",
+            "text": "Let's recap. A relational database keeps data in linked tables, and we talk to it with SQL. Businesses want transactions and analytics, ACID, security, scale, high availability, disaster recovery, point-in-time recovery and support, and Oracle ticks every box, though it isn't cheap. It grew from a small start-up in 1977 to Oracle AI Database 26ai. It comes in Enterprise, Standard and Free editions, on your own servers or in the cloud. And the database administrator is the guardian of it all.",
+            "image": "/courses/oracle/introduction/56.webp"
+          }
+        ]
+      }
+    ]
   }
 ];
