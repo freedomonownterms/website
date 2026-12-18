@@ -3,9 +3,26 @@ const { item } = Astro.props;
 const date = item.date
   ? new Date(item.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
   : '';
+const topicClass = `t-${(item.topic || 'General').toLowerCase()}`;
 ---
 
 <article class="card news-card" data-topic={item.topic}>
+  <a href={item.link} target="_blank" rel="noopener noreferrer" class={`thumb ${topicClass}`} tabindex="-1" aria-hidden="true">
+    <span class="ph">
+      <span class="ph-topic">{item.topic}</span>
+      <span class="ph-source">{item.source}</span>
+    </span>
+    {item.image && (
+      <img
+        src={item.image}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+        onerror="this.remove()"
+      />
+    )}
+  </a>
   <div class="meta">
     <span class="chip">{item.topic}</span>
     <span class="muted">{item.source}{date && ` · ${date}`}</span>
@@ -15,7 +32,54 @@ const date = item.date
 </article>
 
 <style>
-  .news-card { display: flex; flex-direction: column; }
+  .news-card { display: flex; flex-direction: column; overflow: hidden; }
+  .thumb {
+    position: relative;
+    display: block;
+    margin: -20px -20px 16px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+    background: var(--g);
+  }
+  .thumb img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .news-card:hover .thumb img { transform: scale(1.04); }
+
+  /* Shown when a story has no picture, or its picture fails to load. */
+  .ph {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px 18px;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .ph-topic {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .ph-source { font-size: 0.82rem; color: rgba(255, 255, 255, 0.75); }
+
+  .t-policy { --g: linear-gradient(135deg, #7c2d12, #c2410c); }
+  .t-business { --g: linear-gradient(135deg, #064e3b, #059669); }
+  .t-research { --g: linear-gradient(135deg, #1e3a8a, #2563eb); }
+  .t-models { --g: linear-gradient(135deg, #4c1d95, #7c3aed); }
+  .t-products { --g: linear-gradient(135deg, #155e75, #0891b2); }
+  .t-general { --g: linear-gradient(135deg, #1f2937, #475569); }
+
   .meta {
     display: flex;
     align-items: center;

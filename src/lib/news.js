@@ -39,10 +39,30 @@ function detectTopic(text) {
   return 'General';
 }
 
+// The story's picture, if the feed gives one: an image enclosure, media:content,
+// media:thumbnail, or the first <img> in the story's HTML. Only https links.
+function findImage(i) {
+  const candidates = [
+    i.enclosure?.type?.startsWith('image') || /\.(jpe?g|png|webp)/i.test(i.enclosure?.url || '') ? i.enclosure?.url : null,
+    ...(i.mediaContent || []).filter((m) => !m.$?.medium || m.$.medium === 'image').map((m) => m.$?.url),
+    ...(i.mediaThumb || []).map((m) => m.$?.url),
+    (`${i.contentEncoded || ''} ${i.content || ''}`.match(/<img[^>]+src=["']([^"']+)["']/i) || [])[1],
+  ];
+  const url = candidates.find((u) => u && /^https:\/\//i.test(u));
+  return url ? url.replace(/&amp;/g, '&') : null;
+}
+
 async function fetchAll() {
   const parser = new Parser({
     timeout: 15000,
     headers: { 'User-Agent': 'FreedomOnOwnTermsBot/1.0 (+https://freedomonownterms.com)' },
+    customFields: {
+      item: [
+        ['media:content', 'mediaContent', { keepArray: true }],
+        ['media:thumbnail', 'mediaThumb', { keepArray: true }],
+        ['content:encoded', 'contentEncoded'],
+      ],
+    },
   });
 
   const results = await Promise.allSettled(
@@ -57,6 +77,7 @@ async function fetchAll() {
           date: i.isoDate || i.pubDate || null,
           source: feed.name,
           summary,
+          image: findImage(i),
           topic: detectTopic(`${title} ${summary}`),
         };
       });
