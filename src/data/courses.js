@@ -1359,9 +1359,9 @@ export const courses = [
       {
         "n": 1,
         "slug": "introduction",
-        "youtubeId": "TZA1XL6ulYY",
-        "uploaded": "2026-12-18T20:28:37Z",
-        "seconds": 1475,
+        "youtubeId": "1raLCSYPTBY",
+        "uploaded": "2026-12-19T20:14:19Z",
+        "seconds": 1404,
         "title": "Oracle Database Full Introduction: Why, History, Versions and Editions",
         "description": "What a relational database is, what businesses need from one, why so many choose Oracle, where it came from, and how its versions, support, editions and cloud services work.",
         "chapters": [
@@ -1370,175 +1370,167 @@ export const courses = [
             "Intro and today's plan"
           ],
           [
-            "1:42",
+            "1:39",
             "What is a database?"
           ],
           [
-            "2:15",
+            "2:12",
             "Where data comes from (ETL)"
           ],
           [
-            "2:49",
+            "2:45",
             "Database vs DBMS"
           ],
           [
-            "3:14",
+            "3:10",
             "Structured and unstructured data"
           ],
           [
-            "3:39",
+            "3:35",
             "Life before relational databases"
           ],
           [
-            "4:09",
+            "4:05",
             "Relational databases and keys"
           ],
           [
-            "4:39",
+            "4:36",
             "SQL basics and command families"
           ],
           [
-            "5:34",
+            "5:30",
             "PL/SQL"
           ],
           [
-            "6:03",
+            "6:00",
             "The wish list"
           ],
           [
-            "6:40",
+            "6:36",
             "OLTP and OLAP"
           ],
           [
-            "7:09",
+            "7:05",
             "ACID: all or nothing"
           ],
           [
-            "7:41",
+            "7:38",
             "Read consistency"
           ],
           [
-            "8:27",
+            "8:23",
             "Security"
           ],
           [
-            "8:56",
+            "8:52",
             "Scale: RAC"
           ],
           [
-            "9:18",
+            "9:15",
             "High availability: Data Guard"
           ],
           [
-            "9:44",
+            "9:41",
             "Backups and point-in-time recovery: RMAN"
           ],
           [
-            "10:13",
+            "10:09",
             "Logical and physical backups"
           ],
           [
-            "10:38",
+            "10:35",
             "Flashback"
           ],
           [
-            "11:00",
+            "10:57",
             "Oracle Support"
           ],
           [
-            "11:30",
+            "11:27",
             "Why Oracle ticks every box"
           ],
           [
-            "11:55",
+            "11:51",
             "The trade-off: cost"
           ],
           [
-            "12:23",
+            "12:20",
             "History: from a research paper to a company"
           ],
           [
-            "13:28",
+            "13:25",
             "The first versions"
           ],
           [
-            "13:53",
+            "13:49",
             "Written in C: runs almost anywhere"
           ],
           [
-            "14:16",
+            "14:12",
             "Early trust"
           ],
           [
-            "14:40",
+            "14:36",
             "Oracle7 to 10g"
           ],
           [
-            "15:11",
+            "15:08",
             "11g, 12c, 19c, 23ai and 26ai"
           ],
           [
-            "15:44",
+            "15:41",
             "What i, g, c and ai mean"
           ],
           [
-            "16:08",
+            "16:05",
             "Oracle, the company"
           ],
           [
-            "16:37",
+            "16:33",
             "Still number one in popularity"
           ],
           [
-            "17:05",
+            "16:54",
             "Version numbers and release updates"
           ],
           [
-            "17:45",
+            "17:35",
             "Long-term and innovation releases"
           ],
           [
-            "18:10",
+            "18:00",
             "How long is 19c supported?"
           ],
           [
-            "18:35",
+            "18:24",
             "Editions"
           ],
           [
-            "19:12",
+            "19:02",
             "Oracle Database Free"
           ],
           [
-            "19:34",
+            "19:24",
             "Paid options and licensing"
           ],
           [
-            "20:29",
+            "20:18",
             "Oracle in the cloud and Autonomous Database"
           ],
           [
-            "21:28",
+            "21:18",
             "Tools you will meet"
           ],
           [
-            "21:52",
-            "Interview tip"
-          ],
-          [
-            "22:21",
+            "21:42",
             "Coming from PostgreSQL?"
           ],
           [
-            "22:44",
-            "What an Oracle DBA does"
-          ],
-          [
-            "23:12",
+            "22:05",
             "How to start"
           ],
           [
-            "23:40",
+            "22:33",
             "Recap"
           ]
         ],
@@ -1551,13 +1543,13 @@ export const courses = [
           {
             "label": "Today's plan",
             "heading": "Six stops on today's journey",
-            "text": "Here's our plan for today. First, we'll understand what a database is, and what relational means. Then we'll go through the wish list that every serious business has for its database, one item at a time, and see how Oracle meets it. After that, we'll travel through almost fifty years of Oracle history, see how it grew, and how its versions and support work. Then we'll look at the editions, the cloud and the tools. And finally, what an Oracle database administrator actually does, and how you can start. Let's begin.",
+            "text": "Here's our plan for today. First, we'll understand what a database is, and what relational means. Then we'll go through the wish list that every serious business has for its database, one item at a time, and see how Oracle meets it. After that, we'll travel through almost fifty years of Oracle history, see how it grew, and how its versions and support work. Then we'll look at the editions, the cloud and the tools. And finally, how you can start learning it yourself. Let's begin.",
             "image": "/courses/oracle/introduction/02.webp"
           },
           {
             "label": "Who this is for",
-            "heading": "Freshers, developers and other database administrators",
-            "text": "Who is this video for? If you're a fresher starting your career in databases, this is a perfect first step. If you're a developer who writes SQL every day, but has never looked behind the database, welcome. And if you already know another database, like PostgreSQL, SQL Server or MySQL, you'll find plenty of familiar ideas here, just with Oracle's names. No prior Oracle knowledge is needed.",
+            "heading": "Beginners, developers and other database administrators",
+            "text": "Who is this video for? If you're new to databases, this is a perfect first step. If you're a developer who writes SQL every day, but has never looked behind the database, welcome. And if you already know another database, like PostgreSQL, SQL Server or MySQL, you'll find plenty of familiar ideas here, just with Oracle's names. No prior Oracle knowledge is needed.",
             "caption": "No prior Oracle knowledge needed."
           },
           {
@@ -1794,7 +1786,7 @@ export const courses = [
           {
             "label": "Popularity",
             "heading": "Still number one in popularity",
-            "text": "How popular is Oracle today? The DB-Engines website ranks more than 400 database systems by how much people search for them, talk about them and hire for them. In 2026, Oracle is still number one, followed by MySQL, SQL Server and PostgreSQL. Popularity isn't the same as quality, and PostgreSQL is the one growing fastest. But it tells you something important for your career: Oracle skills are still in very high demand.",
+            "text": "How popular is Oracle today? The DB-Engines website ranks more than 400 database systems by how much people search for them and talk about them. In 2026, Oracle is still number one, followed by MySQL, SQL Server and PostgreSQL. Popularity isn't the same as quality, and PostgreSQL is the one growing fastest.",
             "image": "/courses/oracle/introduction/39.webp",
             "caption": "DB-Engines ranking, September 2026."
           },
@@ -1879,38 +1871,24 @@ export const courses = [
             "caption": "SQL*Plus, SQLcl, SQL Developer, Enterprise Manager, RMAN, Data Pump."
           },
           {
-            "label": "Interview tip",
-            "heading": "\"Tell us about Oracle\"",
-            "text": "A quick interview tip. Sometimes an interviewer will simply say: tell us what you know about Oracle. That's your chance. Say that it's a relational database, first sold in 1979, trusted for critical systems like payments, bookings and billing. Mention its strengths: ACID transactions, read consistency, RAC, Data Guard, RMAN and Flashback. Then mention the editions, the long-term releases 19c and 26ai, and the cloud. Short, clear and confident.",
-            "image": "/courses/oracle/introduction/52.webp",
-            "caption": "Relational, trusted, highly available, and long-term releases."
-          },
-          {
             "label": "Coming from PostgreSQL?",
             "heading": "Familiar ideas, new names",
             "text": "If you've watched our PostgreSQL series, here's a quick map. Oracle's redo logs do the same job as PostgreSQL's write-ahead log. Data Guard is like streaming replication. RMAN is like pg_basebackup, or pgBackRest. SQL*Plus is like psql. The ideas are familiar. Mostly, the names change. Learn one database deeply, and the next one becomes much easier.",
-            "image": "/courses/oracle/introduction/53.webp",
+            "image": "/courses/oracle/introduction/52.webp",
             "caption": "Learn one deeply, and the other gets easier."
-          },
-          {
-            "label": "The job",
-            "heading": "What an Oracle database administrator does",
-            "text": "So what does an Oracle database administrator actually do? They install Oracle, and apply the quarterly patches. They take backups, and test that they really restore. They tune slow queries. They secure users and access. They monitor space, alerts and logs, so problems are fixed before anyone notices. And they keep the database running with RAC and Data Guard, on their own servers or in the cloud. In one sentence: the database administrator is the guardian of the company's data.",
-            "image": "/courses/oracle/introduction/54.webp",
-            "caption": "Patch, back up, tune, secure, monitor, keep it up."
           },
           {
             "label": "How to start",
             "heading": "Practise, break things, fix them",
             "text": "So how do you start learning? Install Oracle Database Free on a Linux virtual machine, or in a container on your laptop. Connect with SQL*Plus or SQLcl. Create a few tables and users, and practise every day. Take a backup with RMAN, drop a table, and recover it. Break things on purpose, and fix them. And keep the official documentation open at docs.oracle.com. Hands-on practice is what turns these ideas into real skill.",
-            "image": "/courses/oracle/introduction/55.webp",
+            "image": "/courses/oracle/introduction/53.webp",
             "caption": "Oracle Database Free, SQL*Plus and the official docs."
           },
           {
             "label": "Recap",
             "heading": "Let's recap",
-            "text": "Let's recap. A relational database keeps data in linked tables, and we talk to it with SQL. Businesses want transactions and analytics, ACID, security, scale, high availability, disaster recovery, point-in-time recovery and support, and Oracle ticks every box, though it isn't cheap. It grew from a small start-up in 1977 to Oracle AI Database 26ai. It comes in Enterprise, Standard and Free editions, on your own servers or in the cloud. And the database administrator is the guardian of it all.",
-            "image": "/courses/oracle/introduction/56.webp"
+            "text": "Let's recap. A relational database keeps data in linked tables, and we talk to it with SQL. Businesses want transactions and analytics, ACID, security, scale, high availability, disaster recovery, point-in-time recovery and support, and Oracle ticks every box, though it isn't cheap. It grew from a small start-up in 1977 to Oracle AI Database 26ai. It comes in Enterprise, Standard and Free editions, on your own servers or in the cloud.",
+            "image": "/courses/oracle/introduction/54.webp"
           }
         ]
       }
