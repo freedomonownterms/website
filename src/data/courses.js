@@ -1891,6 +1891,460 @@ export const courses = [
             "image": "/courses/oracle/introduction/54.webp"
           }
         ]
+      },
+      {
+        "n": 2,
+        "slug": "architecture",
+        "youtubeId": "mN5b-kA7Dg4",
+        "uploaded": "2026-12-19T20:17:36Z",
+        "seconds": 1407,
+        "title": "Oracle Database Architecture: What Happens When You Run SELECT, UPDATE and COMMIT",
+        "description": "Follow one SELECT, one UPDATE and one COMMIT through Oracle's memory, processes and files: the instance and the database, the SGA and PGA, the listener, parsing, undo and redo, checkpoints, recovery, and how it all works in a pluggable (multitenant) database.",
+        "chapters": [
+          [
+            "0:00",
+            "Welcome and today's plan"
+          ],
+          [
+            "0:59",
+            "Why architecture matters"
+          ],
+          [
+            "1:43",
+            "The big picture: instance + database"
+          ],
+          [
+            "2:27",
+            "The files on disk"
+          ],
+          [
+            "3:07",
+            "The SGA: shared memory"
+          ],
+          [
+            "3:39",
+            "Background processes"
+          ],
+          [
+            "4:15",
+            "Startup: nomount, mount, open"
+          ],
+          [
+            "4:52",
+            "Clients"
+          ],
+          [
+            "5:15",
+            "Connecting through the listener"
+          ],
+          [
+            "5:49",
+            "Dedicated server and the PGA"
+          ],
+          [
+            "6:23",
+            "The SELECT journey"
+          ],
+          [
+            "6:43",
+            "Parse: syntax and semantic checks"
+          ],
+          [
+            "7:14",
+            "Hard parse vs soft parse"
+          ],
+          [
+            "7:46",
+            "Tip: bind variables"
+          ],
+          [
+            "8:14",
+            "Execute: physical read"
+          ],
+          [
+            "8:43",
+            "Logical read"
+          ],
+          [
+            "9:07",
+            "Fetch, sorting and temp"
+          ],
+          [
+            "9:36",
+            "A common mix-up: who reads blocks?"
+          ],
+          [
+            "9:56",
+            "The UPDATE journey"
+          ],
+          [
+            "10:17",
+            "Row locks"
+          ],
+          [
+            "10:41",
+            "Undo: the before picture"
+          ],
+          [
+            "11:05",
+            "Redo: the after picture"
+          ],
+          [
+            "11:38",
+            "Read consistency"
+          ],
+          [
+            "12:08",
+            "What happens at COMMIT"
+          ],
+          [
+            "12:36",
+            "Fast commit"
+          ],
+          [
+            "13:06",
+            "When LGWR writes"
+          ],
+          [
+            "13:30",
+            "DBWn writes later"
+          ],
+          [
+            "13:57",
+            "Checkpoints"
+          ],
+          [
+            "14:22",
+            "Log switch and archiving"
+          ],
+          [
+            "14:53",
+            "Rollback"
+          ],
+          [
+            "15:15",
+            "Crash and instance recovery"
+          ],
+          [
+            "15:52",
+            "PMON cleans up"
+          ],
+          [
+            "16:16",
+            "Other SGA pools"
+          ],
+          [
+            "16:41",
+            "Standalone (non-CDB) vs pluggable (CDB)"
+          ],
+          [
+            "17:22",
+            "Inside a container database"
+          ],
+          [
+            "18:04",
+            "What PDBs share, and what they don't"
+          ],
+          [
+            "18:45",
+            "Connecting to a PDB"
+          ],
+          [
+            "19:24",
+            "The journey inside a PDB"
+          ],
+          [
+            "20:07",
+            "CDB startup and recovery"
+          ],
+          [
+            "20:43",
+            "Standalone or pluggable: which one?"
+          ],
+          [
+            "21:16",
+            "Coming from PostgreSQL?"
+          ],
+          [
+            "21:53",
+            "The whole journey, replayed"
+          ],
+          [
+            "22:21",
+            "Recap"
+          ]
+        ],
+        "sections": [
+          {
+            "label": "Welcome back",
+            "heading": "What happens inside Oracle when you run a query?",
+            "text": "Hi, hello everyone, and welcome back to our Oracle Database series. In the first video, we saw what Oracle is, where it came from, and its versions and editions. Today, we open the bonnet. We'll follow real SQL statements, a SELECT, an UPDATE and a COMMIT, as they travel through Oracle's memory, its processes and its files. And this time, everything is animated, so you can actually see where each step hits. By the end, you'll know exactly what happens between pressing Enter and seeing your result."
+          },
+          {
+            "label": "Today's plan",
+            "heading": "Six stops on today's journey",
+            "text": "Here's our plan. First, why architecture matters at all. Second, the big picture: the instance and the database. Third, how you connect, through the listener. Fourth, the journey of a SELECT. Fifth, an UPDATE and a COMMIT, step by step, including what happens on disk and what doesn't. And sixth, what happens when things go wrong, like a power cut, and how Oracle recovers without losing a single committed change. Finally, we'll compare standalone and pluggable databases, so you know exactly what changes in each.",
+            "image": "/courses/oracle/architecture/02.webp"
+          },
+          {
+            "label": "Why it matters",
+            "heading": "Query in, result out",
+            "text": "From the outside, a database looks simple. A query goes in, and a result comes out. Architecture is everything in between: which part of memory is used, which process does the work, and which file on disk is touched. You can use Oracle for years without knowing any of it. But the day something is slow, or broken, this is the knowledge that tells you where to look.",
+            "image": "/courses/oracle/architecture/03.webp"
+          },
+          {
+            "label": "Two kinds of people",
+            "heading": "The passenger and the engineer",
+            "text": "Think of an aeroplane. A passenger only needs to know the seat number and the destination. An aircraft engineer knows every engine part, and why it makes that noise. Developers can be passengers. But a database administrator has to be the engineer. When an error like ORA-12541: TNS:no listener, appears at two in the morning, the engineer knows which part to check first. So let's become engineers.",
+            "image": "/courses/oracle/architecture/04.webp"
+          },
+          {
+            "label": "The big picture",
+            "heading": "An Oracle server has two halves",
+            "text": "Here is the map we'll use for the whole video. Let's build it piece by piece. At the bottom are the files on disk. Oracle calls these files the database. They stay there even when the server is switched off. Above them is the instance: a block of shared memory called the SGA, plus a team of background processes. The instance lives only in memory, so it disappears when you shut down. Put simply, the database is the storeroom, and the instance is the kitchen that opens every morning to cook with what's in it. On the left are the client, the listener and a server process, which we'll meet in a moment. Instance plus database: together, that's an Oracle database server. This map shows a standalone database, the classic design. Near the end, we'll see how it changes when the database is pluggable.",
+            "image": "/courses/oracle/architecture/05.webp"
+          },
+          {
+            "label": "The files",
+            "heading": "What lives on disk",
+            "text": "Let's look at the files. Data files hold your tables and indexes, every row you've ever saved. The undo files keep old versions of changed rows, and we'll see why that's so useful. Temp is scratch space for big sorts. The control files are the database's passport: they list every file and remember how far the database has saved. Online redo logs record every change, as it happens, in a few groups that are used in turn. Archived logs are copies of full redo logs, kept for recovery. And outside the database itself, the parameter file holds the settings, like memory sizes, and the password file lets administrators log in even when the database is closed.",
+            "image": "/courses/oracle/architecture/06.webp"
+          },
+          {
+            "label": "The SGA",
+            "heading": "Memory that everyone shares",
+            "text": "Now the memory. The SGA, the system global area, is shared by every session. It has three parts you must know. The shared pool keeps SQL that has already been worked out, in the library cache, and facts about your tables and users, in the data dictionary cache. The database buffer cache holds copies of data blocks read from disk, so the next reader finds them in memory. And the redo log buffer is a small notepad where every change is jotted down before it goes to disk. There are a few smaller pools too, but these three do most of the work.",
+            "image": "/courses/oracle/architecture/07.webp"
+          },
+          {
+            "label": "Background processes",
+            "heading": "The team that works behind the scenes",
+            "text": "Next, the background processes. These are workers that start with the instance and run all the time. The database writer, DBWn, writes changed blocks from memory to the data files. The log writer, LGWR, writes the redo notepad to the online redo logs. The checkpoint process records how far the database has saved. SMON, the system monitor, repairs the instance after a crash. PMON, the process monitor, cleans up after sessions that die. LREG tells the listener which databases are open. And the archiver copies full redo logs to the archive. You'll see every one of them at work today.",
+            "image": "/courses/oracle/architecture/08.webp"
+          },
+          {
+            "label": "Starting up",
+            "heading": "Three steps: nomount, mount, open",
+            "text": "How does it all come alive? Startup happens in three steps. First, NOMOUNT. Oracle reads the parameter file, sets aside the SGA in memory, and starts the background processes. The instance exists, but no database is attached yet. Second, MOUNT. The instance reads the control files, so now it knows where every data file and redo log lives. Third, OPEN. Oracle opens the data files and the online redo logs, and users can finally work. And if the last shutdown was a crash, this is when SMON quietly repairs things. Remember these three steps. Every database administrator uses them.",
+            "image": "/courses/oracle/architecture/09.webp"
+          },
+          {
+            "label": "Clients",
+            "heading": "Many ways to talk to Oracle",
+            "text": "Before any query runs, someone has to connect. The program you use is called the client. It could be a tool like SQL Developer or SQL*Plus, or the application your company built, like a shop website or a banking app. In our story, the client is a small shop app used by Amara Okafor, who wants to check her customer record. Her app could be on a laptop in Lagos while the database sits in a data centre far away.",
+            "image": "/courses/oracle/architecture/10.webp"
+          },
+          {
+            "label": "Connecting",
+            "heading": "The listener opens the door",
+            "text": "Here's how Amara's app connects. The app sends a request over the network to the listener, which waits on port 1521. The listener checks which database she asked for. LREG told it earlier which ones are open. Then the listener starts a new server process just for Amara, and hands the connection over. From now on, Amara's app talks directly to her server process. The listener steps back and waits for the next guest, like a hotel receptionist who hands you to a personal butler. If the listener isn't running, this is exactly where you'd see ORA-12541: TNS:no listener.",
+            "image": "/courses/oracle/architecture/11.webp"
+          },
+          {
+            "label": "Dedicated server",
+            "heading": "One session, one server process",
+            "text": "This setup is called a dedicated server. Each session gets its own server process, and each server process has its own private memory, the PGA. The PGA holds things that belong only to Amara's session: her session details, the state of her open queries, and work areas for sorting and joining. If a thousand people connect, you get a thousand server processes and a thousand small PGA areas, but still one shared SGA. There is also a shared server mode, where a few processes serve many users, but dedicated is what you'll see almost everywhere.",
+            "image": "/courses/oracle/architecture/12.webp"
+          },
+          {
+            "label": "Our first query",
+            "heading": "Amara asks: where do I live?",
+            "text": "Now the fun part. Amara's app runs a simple query that asks for the name and city of customer 101. She is customer 101. Let's follow this one SELECT all the way through Oracle. Every query goes through three stages: parse, execute and fetch. We'll watch each of them happen.",
+            "caption": "SELECT name, city FROM customers WHERE id = 101;"
+          },
+          {
+            "label": "Step 1: parse",
+            "heading": "Is the SQL valid?",
+            "text": "Stage one is parse. The statement travels from Amara's app to her server process. First comes the syntax check: is this proper SQL, spelled correctly, with the keywords in the right order? Then comes the semantic check: does a table called customers really exist, do the columns name and city exist, and is Amara allowed to read it? To answer those questions, the server process looks in the data dictionary cache in the shared pool. If those facts aren't there yet, Oracle reads them from the data dictionary on disk, and keeps them in the cache for next time.",
+            "image": "/courses/oracle/architecture/14.webp"
+          },
+          {
+            "label": "Step 1: parse",
+            "heading": "Hard parse or soft parse?",
+            "text": "Next, Oracle turns the text of the statement into a hash, a kind of fingerprint, and looks for that fingerprint in the library cache. Has anyone run exactly this statement before? This is the first time, so there's no match. That's called a hard parse. The optimizer now has to work out the best way to get the data, for example using the index on id instead of reading the whole table. That plan is saved in the library cache. The next time anyone runs the same statement, Oracle finds it straight away. That's a soft parse, and it's much cheaper.",
+            "image": "/courses/oracle/architecture/15.webp"
+          },
+          {
+            "label": "A tip for developers",
+            "heading": "Use bind variables",
+            "text": "Here's a tip that makes a big difference. If an app sends WHERE id = 101, then WHERE id = 102, then 103, each text is different, so each one is a hard parse. With thousands of users, the shared pool fills up with near copies, and the server burns time on parsing. Instead, apps should use a bind variable, written with a colon, like :id. The text is then always the same, so Oracle parses it once and reuses the plan for everyone.",
+            "caption": "WHERE id = 101, WHERE id = 102 ... are different texts. WHERE id = :id is one shared plan."
+          },
+          {
+            "label": "Step 2: execute",
+            "heading": "Find the data block",
+            "text": "Stage two is execute. Oracle stores rows inside blocks, usually 8 KB each. Following the plan, the server process works out which block holds customer 101, and first checks the buffer cache. It isn't there. So the server process itself reads the block from the data file on disk, and places a copy in the buffer cache. That's called a physical read. Notice who did the reading: Amara's own server process, not the database writer. The database writer only ever writes.",
+            "image": "/courses/oracle/architecture/17.webp"
+          },
+          {
+            "label": "Step 2: execute",
+            "heading": "Memory is thousands of times faster",
+            "text": "Now imagine Amara runs the same query again a minute later. This time it's a soft parse, because the plan is already in the library cache. And when the server process checks the buffer cache, the block is already there. No trip to disk at all. That's called a logical read, and it's thousands of times faster than reading from disk. This is why the buffer cache is so important: a well-sized cache means most reads never touch the disk.",
+            "image": "/courses/oracle/architecture/18.webp"
+          },
+          {
+            "label": "Step 3: fetch",
+            "heading": "The rows travel back to Amara",
+            "text": "Stage three is fetch. The server process takes the row out of the block and sends it back over the network to Amara's app. Amara Okafor, Lagos. If the query had returned thousands of rows, they'd come back in batches, not all at once. And if it had an ORDER BY, the sorting would happen in her PGA, in its sort area. When a sort is too big for the PGA, Oracle spills it to the temp files on disk, which is much slower. That's one reason big reports can suddenly slow down.",
+            "image": "/courses/oracle/architecture/19.webp"
+          },
+          {
+            "label": "A common myth",
+            "heading": "Who reads blocks from disk? Not DBWn",
+            "text": "Let's clear up a very common mix-up. Which process reads data blocks from disk into the buffer cache? Many people think it's the database writer. It isn't. The user's own server process does the reading. The database writer only writes changed blocks back to disk. Keep that picture in mind, and the rest of today's journey will make much more sense.",
+            "caption": "The server process reads. The database writer only writes."
+          },
+          {
+            "label": "Our second statement",
+            "heading": "Amara moves from Lagos to Lisbon",
+            "text": "Good news for Amara: she has moved from Lagos to Lisbon, so her address must change. The app runs an UPDATE that changes her city to Lisbon. Reading was simple. Changing data is where Oracle's design really shines, because it has to be fast, safe if the power fails, and fair to everyone else reading at the same time. Let's watch every step.",
+            "caption": "UPDATE customers SET city = 'Lisbon' WHERE id = 101;"
+          },
+          {
+            "label": "UPDATE, step by step",
+            "heading": "Parse, find the block, lock the row",
+            "text": "The update is parsed just like the select: syntax, semantics, and a look in the library cache. Then the server process finds the block holding customer 101. It's already in the buffer cache from our select, so there's no disk read. Before changing anything, Oracle locks that one row. Only that row, not the whole table. Anyone else who tries to change customer 101 now has to wait. But people changing other customers carry on as normal.",
+            "image": "/courses/oracle/architecture/22.webp"
+          },
+          {
+            "label": "UPDATE, step by step",
+            "heading": "Keep the old value in undo",
+            "text": "Next, before overwriting Lagos, Oracle saves the old value. It writes Lagos into an undo block, which lives in the buffer cache too, and belongs to the undo files on disk. Undo is the before picture. It's used for two things. If Amara changes her mind and rolls back, Oracle copies the old value back from undo. And while her change isn't committed yet, other people who read the row are shown the old value, from undo. We'll see that in a minute.",
+            "image": "/courses/oracle/architecture/23.webp"
+          },
+          {
+            "label": "UPDATE, step by step",
+            "heading": "Jot it down in the redo log buffer",
+            "text": "Now the redo. Every change Oracle makes, it first describes in a redo entry, in the redo log buffer. Redo is the after picture: enough information to repeat the change if it's ever lost. There's one entry for the undo block we just wrote, and one for the change to the data block itself. Only then does Oracle change the block: Lagos becomes Lisbon. The block is now different from the copy on disk, so it's called a dirty block. And here's the key point: nothing has been written to the data files yet. The change exists only in memory.",
+            "image": "/courses/oracle/architecture/24.webp"
+          },
+          {
+            "label": "Read consistency",
+            "heading": "Readers never wait for writers",
+            "text": "Meanwhile, in another office, Kenji Tanaka opens the same customer record. Amara hasn't committed yet. What should Kenji see? Oracle's rule is simple: you only ever see committed data. So Oracle takes the dirty block, applies the undo, and builds a consistent copy of the block, as it was before the change. Kenji sees Lagos. He doesn't wait for Amara's lock, and Amara doesn't wait for him. Readers don't block writers, and writers don't block readers. That's read consistency, and undo makes it possible.",
+            "image": "/courses/oracle/architecture/25.webp"
+          },
+          {
+            "label": "COMMIT",
+            "heading": "What really happens at commit",
+            "text": "Amara's app now sends COMMIT. This is the moment the change becomes permanent. Oracle gives the transaction a system change number, or SCN, a kind of timestamp that always goes up. A commit record is added to the redo log buffer. Then the log writer wakes up and writes the redo log buffer to the current online redo log on disk. That one small write is what makes the change safe. As soon as it finishes, Oracle releases Amara's lock and replies: commit complete.",
+            "image": "/courses/oracle/architecture/26.webp"
+          },
+          {
+            "label": "Fast commit",
+            "heading": "Commit writes redo, not the data",
+            "text": "Look closely at the screen. After commit complete, the changed data block is still dirty, in memory. The data file on disk still says Lagos! Is that dangerous? No. The redo on disk describes the change exactly, so if anything happens, Oracle can repeat it. Writing a small piece of redo, in order, to the end of a log is very fast. Writing scattered data blocks all over the data files is slow. So Oracle does the fast write at commit, and leaves the slow work for later. This is called fast commit.",
+            "image": "/courses/oracle/architecture/27.webp"
+          },
+          {
+            "label": "The log writer",
+            "heading": "When does LGWR write?",
+            "text": "The log writer doesn't only write at commit. It writes the redo log buffer at every commit, every three seconds, when the buffer is one third full, and always before the database writer writes a changed block to disk. That last rule is called write-ahead logging. The redo always reaches disk before the data it describes. Because the log writer empties the buffer so often, the redo log buffer can be small, usually just a few megabytes.",
+            "image": "/courses/oracle/architecture/28.webp"
+          },
+          {
+            "label": "The database writer",
+            "heading": "Dirty blocks go to disk later",
+            "text": "So when do dirty blocks reach the data files? The database writer writes them later, in batches. It writes when the buffer cache needs free space for new blocks, and when a checkpoint asks it to. Writing many blocks at once, at a quiet moment, is far more efficient than writing each one the instant it changes. Now our block is written: the data file finally says Lisbon, and the block in memory is clean again. Amara's change took the long way round, but it was safe at every moment.",
+            "image": "/courses/oracle/architecture/29.webp"
+          },
+          {
+            "label": "Checkpoints",
+            "heading": "Marking how far we have saved",
+            "text": "A checkpoint is Oracle's way of saying: everything up to this point is safely in the data files. The checkpoint process asks the database writer to write dirty blocks, and then records the checkpoint's SCN in the control files and in the header of every data file. Why does that matter? Because after a crash, Oracle only needs to replay the redo from the last checkpoint onwards, not from the beginning of time. Frequent checkpoints mean a faster recovery.",
+            "image": "/courses/oracle/architecture/30.webp"
+          },
+          {
+            "label": "Log switch",
+            "heading": "Redo logs are used in turn",
+            "text": "The online redo logs are a small set of groups, used in a circle. The log writer fills group one. When it's full, Oracle does a log switch, and the log writer moves on to group two. A log switch also starts a checkpoint. If the database is in ARCHIVELOG mode, as every production database should be, the archiver copies the full group one to an archived log. Only after it's archived, and checkpointed, can group one be reused. Those archived logs are what let you recover to any point in time, together with an RMAN backup.",
+            "image": "/courses/oracle/architecture/31.webp"
+          },
+          {
+            "label": "Rollback",
+            "heading": "Changed your mind? Undo it",
+            "text": "What if Amara had pressed cancel instead of commit? Let's rewind. Her app sends ROLLBACK. Oracle reads the before picture from undo, and puts Lagos back into the data block. That change is also protected by redo, of course. Then the row lock is released, and it's as if the update never happened. This is why undo exists: rollback, plus the read consistency we saw with Kenji.",
+            "image": "/courses/oracle/architecture/32.webp"
+          },
+          {
+            "label": "Crash!",
+            "heading": "A power cut, right after commit",
+            "text": "Back to the real story, where Amara committed. Now imagine the worst. A second after commit complete, before the database writer has written her block, the power fails. Everything in memory is gone: the buffer cache, the redo log buffer, every process. On disk, the data file still says Lagos. But the online redo log holds her committed change. When the server comes back and the database opens, SMON starts instance recovery. First it rolls forward: it replays the redo from the last checkpoint, and Lisbon is back. Then it rolls back anything that was never committed, using undo. Not one committed change is lost.",
+            "image": "/courses/oracle/architecture/33.webp"
+          },
+          {
+            "label": "Process monitor",
+            "heading": "When a session dies",
+            "text": "A smaller accident: Amara's laptop crashes in the middle of another update, while she's holding a row lock. Her server process is left with nobody to talk to. PMON, the process monitor, notices the dead session. Oracle rolls back her unfinished work using undo, releases her locks so other people can carry on, and frees her server process and her PGA. Nobody has to restart anything. The database cleans up after itself.",
+            "image": "/courses/oracle/architecture/34.webp"
+          },
+          {
+            "label": "More in the SGA",
+            "heading": "A few smaller pools",
+            "text": "To keep our map simple, we left out a few smaller areas of the SGA. The large pool is used for big jobs like RMAN backups and parallel queries, so they don't crowd the shared pool. The Java pool is for Java code running inside the database. The streams pool is used by replication tools. And there's an optional In-Memory area, which keeps tables in a column format for very fast reports. We'll cover sizing all of these in the next video.",
+            "caption": "Large pool: backups and parallel work. Java pool: Java code. Streams pool: replication. In-Memory: optional column store."
+          },
+          {
+            "label": "Two kinds of database",
+            "heading": "Standalone or pluggable?",
+            "text": "So far, everything we've followed was a standalone Oracle database, also called a non-CDB. One instance, one database. That's how Oracle worked for decades, and many companies still run standalone databases on version 19c and older. But in version 12c, Oracle added a second design: the multitenant container database, or CDB. Inside it live one or more pluggable databases, called PDB's. From 12c to 19c, you can choose either design. From version 21c, including 23ai and 26ai, the container database is the only choice. So let's see exactly what changes, and what stays the same.",
+            "image": "/courses/oracle/architecture/36.webp"
+          },
+          {
+            "label": "Inside a CDB",
+            "heading": "One building, many flats",
+            "text": "Here's a container database on our map. The top half hasn't changed at all. There's still one instance: one SGA and one set of background processes. The change is in the files. First comes the root container, called CDB$ROOT. It holds Oracle's own system data, and the common users that exist in every container. Next is the seed, PDB$SEED, a read-only template that Oracle copies when you create a new pluggable database. And then come your pluggable databases. Here we have two: one for Amara's shop, and one for the staff records. To its users, each one looks like a complete database of its own. Think of a block of flats. The building and its plumbing are shared, but every flat has its own front door and its own furniture.",
+            "image": "/courses/oracle/architecture/37.webp"
+          },
+          {
+            "label": "Shared or separate?",
+            "heading": "What PDBs share, and what they don't",
+            "text": "So what is shared, and what belongs to each pluggable database? Shared by everyone: the instance, so the SGA and all the background processes. The control files. The online redo logs and the archived logs: there is one stream of redo for the whole container. And the parameter file, and the listener. Now, what does each PDB have of its own? Its own system files, with its own data dictionary for its own tables and users. Its own data files, for your tables. Its own undo, which has been the default since version 12.2. And its own temp files. In a standalone database, there's simply one set of each. In a container, every PDB gets its own set, while the redo and the control files stay shared.",
+            "image": "/courses/oracle/architecture/38.webp"
+          },
+          {
+            "label": "Connecting to a PDB",
+            "heading": "Each PDB is a service",
+            "text": "Connecting works through the same listener. In a standalone database, you connect to the database's service name, and you're in. In a container, LREG registers every pluggable database with the listener as its own service. Amara's app asks for the service called SHOP_PDB. The listener starts her server process, exactly as before, but this session is attached to the shop PDB, so she only sees the shop's tables. Meanwhile Kenji, in the staff office, connects to the HR service, and lands in the other PDB. Both sessions share one SGA, but neither can see the other's data. And an administrator can connect to the root container, to look after the whole building.",
+            "image": "/courses/oracle/architecture/39.webp"
+          },
+          {
+            "label": "The journey in a PDB",
+            "heading": "Same steps, one shared redo",
+            "text": "Now let's run Amara's update again, this time inside the shop PDB. The steps are exactly the same. Parse in the shared pool. Find the block in the buffer cache, where every block is tagged with the container it belongs to. Save the old value in undo, and here's one difference: the undo goes to the shop PDB's own undo. Write the redo into the shared redo log buffer, next to redo from the HR PDB. At commit, the one log writer writes redo for every PDB into the same online redo logs. And later, the database writer saves the block to the shop's own data file. So in a standalone database and in a pluggable database, a statement takes the same journey. Only the address on the envelope changes.",
+            "image": "/courses/oracle/architecture/40.webp"
+          },
+          {
+            "label": "Startup and recovery",
+            "heading": "One instance, one shared fate",
+            "text": "Startup changes a little too. Starting a container database opens the instance and the root container first. Each pluggable database then opens on its own, so you can open, close or patch one PDB while the others keep running. But remember, they all share one instance. If the instance crashes, every PDB goes down together. When it restarts, SMON recovers the whole container in one pass, using the shared redo. In a standalone database, the same crash takes down just that one database. That's the trade-off of sharing: fewer instances to run and patch, but one engine for everything.",
+            "image": "/courses/oracle/architecture/41.webp"
+          },
+          {
+            "label": "Standalone or pluggable?",
+            "heading": "Which one will you meet?",
+            "text": "So which one will you meet? Many companies still run standalone databases on 19c, and you'll see them for years to come. New databases on 21c, 23ai or 26ai are always container databases. And since 19c, you can create up to three pluggable databases in one container without paying for the extra multitenant option. The good news is that everything we followed today, the memory, the processes, and the journey of a SELECT, an UPDATE and a COMMIT, works the same way in both. Learn it once, and you understand both designs.",
+            "caption": "Non-CDB: 19c and older. CDB: optional from 12c, the only choice from 21c, 23ai and 26ai. Up to 3 PDBs without the Multitenant option."
+          },
+          {
+            "label": "Coming from PostgreSQL?",
+            "heading": "Same ideas, different names",
+            "text": "If you watched our PostgreSQL series, much of this will feel familiar. Oracle's buffer cache is like shared_buffers. Redo is like the write-ahead log, and the log writer is like the WAL writer. The database writer and checkpoint process are like PostgreSQL's background writer and checkpointer. The PGA is like work_mem. The biggest difference is undo. Oracle keeps old versions in separate undo, while PostgreSQL keeps old row versions inside the table itself, which is why it needs vacuum. And a PostgreSQL cluster holding several databases is a little like a container holding its pluggable databases.",
+            "caption": "Buffer cache = shared_buffers. Redo = WAL. LGWR = WAL writer. DBWn + CKPT = background writer + checkpointer. PGA = work_mem. Undo: old row versions in the table."
+          },
+          {
+            "label": "The whole journey",
+            "heading": "SELECT, UPDATE, COMMIT: the replay",
+            "text": "Let's replay the whole journey in one go. Amara connects through the listener, and gets her own server process. Her select is parsed in the shared pool. Her server process reads the block from the data file into the buffer cache, and the row goes back to her. Her update saves Lagos in undo, writes redo, and changes the block in memory. At commit, the log writer writes the redo to disk. Commit complete. And later, the database writer quietly saves the block to the data file.",
+            "image": "/courses/oracle/architecture/44.webp"
+          },
+          {
+            "label": "Recap",
+            "heading": "Memory, processes, files",
+            "text": "Let's recap. An Oracle server is an instance, which is memory and processes, plus a database, which is files. You connect through the listener and get your own server process and PGA. Every statement is parsed in the shared pool, hard the first time, soft after that. Blocks are read into the buffer cache by your server process. Every change writes undo, the before picture, and redo, the after picture. At commit, the log writer writes the redo to disk, and the database writer saves the blocks later. A standalone database has one set of files, while a container database shares one instance, the control files and the redo between its pluggable databases, each with its own data and undo. And if anything crashes, redo and undo bring everything back.",
+            "caption": "Parse in the shared pool. Read into the buffer cache. Undo = before. Redo = after. Commit = LGWR writes redo."
+          }
+        ]
       }
     ]
   }
