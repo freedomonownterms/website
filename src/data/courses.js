@@ -1895,8 +1895,8 @@ export const courses = [
       {
         "n": 2,
         "slug": "architecture",
-        "youtubeId": "mN5b-kA7Dg4",
-        "uploaded": "2026-12-19T20:17:36Z",
+        "youtubeId": "dbniGOzDG_8",
+        "uploaded": "2026-12-20T06:39:17Z",
         "seconds": 1407,
         "title": "Oracle Database Architecture: What Happens When You Run SELECT, UPDATE and COMMIT",
         "description": "Follow one SELECT, one UPDATE and one COMMIT through Oracle's memory, processes and files: the instance and the database, the SGA and PGA, the listener, parsing, undo and redo, checkpoints, recovery, and how it all works in a pluggable (multitenant) database.",
