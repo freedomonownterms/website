@@ -1359,8 +1359,8 @@ export const courses = [
       {
         "n": 1,
         "slug": "introduction",
-        "youtubeId": "1raLCSYPTBY",
-        "uploaded": "2026-12-19T20:14:19Z",
+        "youtubeId": "miB68kDD2F0",
+        "uploaded": "2026-12-20T06:18:34Z",
         "seconds": 1404,
         "title": "Oracle Database Full Introduction: Why, History, Versions and Editions",
         "description": "What a relational database is, what businesses need from one, why so many choose Oracle, where it came from, and how its versions, support, editions and cloud services work.",
