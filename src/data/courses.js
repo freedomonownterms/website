@@ -2345,6 +2345,344 @@ export const courses = [
             "caption": "Parse in the shared pool. Read into the buffer cache. Undo = before. Redo = after. Commit = LGWR writes redo."
           }
         ]
+      },
+      {
+        "n": 3,
+        "slug": "memory",
+        "youtubeId": "cuO2hNqpkCg",
+        "uploaded": "2026-12-21T15:07:38Z",
+        "seconds": 1154,
+        "title": "Oracle Memory Explained: How to Size the SGA and PGA",
+        "description": "Size a real 64 GB server step by step: how to split the RAM between the SGA and the PGA, what happens when memory is too small or too big, how Oracle's advisors show you the right numbers, huge pages on Linux, and memory limits for pluggable databases.",
+        "chapters": [
+          [
+            "0:00",
+            "Welcome and today's plan"
+          ],
+          [
+            "0:53",
+            "A picture to keep in mind: library and desks"
+          ],
+          [
+            "1:26",
+            "Two kinds of memory: SGA and PGA"
+          ],
+          [
+            "2:06",
+            "Why sizing matters"
+          ],
+          [
+            "2:42",
+            "Splitting the server's RAM"
+          ],
+          [
+            "3:13",
+            "Online vs reporting: 80/20 or 50/50"
+          ],
+          [
+            "3:46",
+            "Three ways: manual, ASMM, AMM"
+          ],
+          [
+            "4:28",
+            "Which one to use"
+          ],
+          [
+            "4:58",
+            "Inside the SGA"
+          ],
+          [
+            "5:31",
+            "Granules and MMAN"
+          ],
+          [
+            "6:05",
+            "Floors and ceilings: sga_max_size"
+          ],
+          [
+            "6:38",
+            "The buffer cache"
+          ],
+          [
+            "7:11",
+            "The shared pool and ORA-04031"
+          ],
+          [
+            "7:47",
+            "Large, Java and streams pools, log buffer, In-Memory"
+          ],
+          [
+            "8:26",
+            "The PGA and pga_aggregate_target"
+          ],
+          [
+            "8:58",
+            "When a sort fits: optimal"
+          ],
+          [
+            "9:19",
+            "Spilling to TEMP: one-pass and multi-pass"
+          ],
+          [
+            "10:00",
+            "pga_aggregate_limit and ORA-04036"
+          ],
+          [
+            "10:41",
+            "Idle sessions use memory too"
+          ],
+          [
+            "11:14",
+            "Checking your memory settings"
+          ],
+          [
+            "11:39",
+            "v$sgainfo and v$pgastat"
+          ],
+          [
+            "12:06",
+            "The SGA target advisor"
+          ],
+          [
+            "12:44",
+            "The PGA target advisor"
+          ],
+          [
+            "13:20",
+            "Changing memory safely"
+          ],
+          [
+            "13:57",
+            "Huge pages on Linux"
+          ],
+          [
+            "14:37",
+            "Turning huge pages on"
+          ],
+          [
+            "15:14",
+            "Standalone vs container database memory"
+          ],
+          [
+            "15:45",
+            "Noisy neighbours: PDB memory limits"
+          ],
+          [
+            "16:23",
+            "Worked example: a 64 GB server"
+          ],
+          [
+            "17:06",
+            "Five common mistakes"
+          ],
+          [
+            "17:37",
+            "Coming from PostgreSQL?"
+          ],
+          [
+            "18:10",
+            "Recap"
+          ]
+        ],
+        "sections": [
+          {
+            "label": "Welcome back",
+            "heading": "How much memory should Oracle get?",
+            "text": "Hi, hello everyone, and welcome back to our Oracle Database series. In the last video, we followed a SELECT, an UPDATE and a COMMIT through Oracle's memory, its processes and its files. Today, we stay inside the memory, and answer the question every new database administrator asks: how big should the SGA and the PGA be? We'll size a real server step by step, see what happens when memory is too small or too big, and learn how Oracle itself tells you the right numbers."
+          },
+          {
+            "label": "Today's plan",
+            "heading": "Six stops on today's journey",
+            "text": "Here's our plan. First, a quick refresher on the two kinds of Oracle memory. Second, how to split a server's RAM. Third, the three ways Oracle can manage memory for you. Fourth, the SGA and its pools, one by one. Fifth, the PGA, and what happens when a sort doesn't fit. And sixth, Oracle's own advisors, the commands to check and change memory, huge pages on Linux, and memory in pluggable databases. We'll finish with a complete sizing example.",
+            "image": "/courses/oracle/memory/02.webp"
+          },
+          {
+            "label": "A picture to keep in mind",
+            "heading": "The shared library and your own desk",
+            "text": "Think of an office. In the middle is a shared library, with books and files that everyone uses. If a colleague has already fetched a file, you can read it straight away. That's the SGA. Then every employee has their own desk, for their own papers and their own work in progress. Nobody else touches it. That's the PGA. Make the library too small, and people keep walking to the archive in the basement. Give everyone a huge desk, and there's no floor space left for the library, or for the corridors the building needs. Memory sizing is simply planning this office.",
+            "image": "/courses/oracle/memory/03.webp"
+          },
+          {
+            "label": "Two kinds of memory",
+            "heading": "One shared area, many private ones",
+            "text": "Here is the picture from our last video. At the top is the SGA, the system global area. There is one per instance, and every session shares it: the buffer cache, the shared pool, the log buffer. Now, sessions connect. Each one gets its own server process, and each server process gets its own PGA, the program global area. The PGA holds that session's private things: its login details, the state of its open cursors, and, most important for sizing, its work areas for sorting and hashing. So the SGA is one big shared block, sized once. The PGA is many small private blocks, and their total depends on how many sessions you have, and what they're doing.",
+            "image": "/courses/oracle/memory/04.webp"
+          },
+          {
+            "label": "Why sizing matters",
+            "heading": "Too small is slow, too big is worse",
+            "text": "Why does sizing matter so much? Let's take a server with 64 GB of RAM. If the SGA is too small, Oracle can't keep enough blocks in memory, so it reads the same data from disk again and again. SQL gets parsed over and over, and sorts spill to disk. Everything is slower. But the opposite is worse. Give Oracle more than the server really has, and the operating system starts swapping memory to disk. Now everything on the server crawls, and in the worst case, Linux kills a process to save itself. So the goal is the sweet spot: as much as Oracle can use well, and never more than the server can give.",
+            "image": "/courses/oracle/memory/05.webp"
+          },
+          {
+            "label": "Splitting the RAM",
+            "heading": "Start with the whole server",
+            "text": "Let's size Amara's online shop server properly. It has 64 GB of RAM, and it runs only the database. First, leave room for the operating system, its file cache, monitoring agents and backups. A common starting point is to keep about 20% for all of that, here around 13 GB. If the server also runs other software, keep more. The remaining 80%, about 51 GB, is Oracle's budget. That budget is shared between the SGA and all the PGAs together.",
+            "image": "/courses/oracle/memory/06.webp"
+          },
+          {
+            "label": "Splitting the RAM",
+            "heading": "Busy shop or big reports?",
+            "text": "How do you split it? Oracle's own tuning guide gives a classic starting point. For an online system, like a shop with many short transactions, give about 80% of Oracle's budget to the SGA and 20% to the PGA. Here, that's about 40 GB and 10 GB. For a reporting or data warehouse system, with big sorts and joins, the PGA needs much more, so start nearer half and half, about 25 GB each. These are starting points, not laws. Later in this video, Oracle's advisors will tell us whether to move them.",
+            "image": "/courses/oracle/memory/07.webp"
+          },
+          {
+            "label": "Who moves the memory?",
+            "heading": "Three ways to manage memory",
+            "text": "Once you have the numbers, who moves memory around inside them? Oracle gives you three ways. The first is manual. You size every pool yourself: the buffer cache, the shared pool, the large pool, the Java pool, and the PGA. It gives you full control, but nothing adapts when the workload changes. The second is automatic shared memory management, ASMM for short. You set just two numbers: SGA_TARGET for the shared memory, and PGA_AGGREGATE_TARGET for the private memory. Oracle then moves memory between the pools inside the SGA by itself. The third is automatic memory management, AMM. You set one number, MEMORY_TARGET, and Oracle moves memory even between the SGA and the PGA.",
+            "image": "/courses/oracle/memory/08.webp"
+          },
+          {
+            "label": "Which one to use?",
+            "heading": "The usual choice: ASMM",
+            "text": "AMM sounds like the easiest, and on a small test server it's fine. But it has a catch on Linux: it can't use huge pages, which we'll meet later, and big databases need huge pages. So for production servers with more than a few gigabytes, Oracle recommends automatic shared memory management: SGA_TARGET plus PGA_AGGREGATE_TARGET. That's what we'll use for Amara's shop. And manual sizing is still useful for one thing: setting a minimum for a pool that must never shrink too far.",
+            "image": "/courses/oracle/memory/09.webp"
+          },
+          {
+            "label": "Inside the SGA",
+            "heading": "One target, many pools",
+            "text": "Let's open the SGA of Amara's shop, with SGA_TARGET set to 40 GB. Oracle shares it out. The buffer cache gets the biggest part, here about 28 GB, because caching data blocks saves the most disk reads. The shared pool gets about 8 GB, for parsed SQL and the data dictionary. The large pool, the Java pool and the streams pool get smaller slices. And the log buffer is tiny, just a few megabytes, but it's always there. These sizes aren't fixed. With automatic shared memory, they're just where Oracle has put the memory today.",
+            "image": "/courses/oracle/memory/10.webp"
+          },
+          {
+            "label": "Memory on the move",
+            "heading": "Memory moves in granules",
+            "text": "So how does Oracle move memory? The SGA is divided into equal pieces called granules. On a small SGA, a granule is 4 MB. On bigger ones, it's 16 MB or more. A background process called MMAN, the memory manager, watches the pools. Suppose that in the morning, lots of new reports arrive, and the shared pool is under pressure. MMAN takes a few granules from the buffer cache, and hands them to the shared pool. In the evening, when the batch jobs read lots of data, granules can move back. The total never goes over SGA_TARGET.",
+            "image": "/courses/oracle/memory/11.webp"
+          },
+          {
+            "label": "Floors and ceilings",
+            "heading": "A minimum and a maximum",
+            "text": "Two more settings give you control. If you also set a pool's own size, like SHARED_POOL_SIZE, while using SGA_TARGET, that value becomes a floor. MMAN can grow the shared pool, but never shrink it below that. And SGA_MAX_SIZE is the ceiling. It's the most the SGA can ever reach while the instance is running. You can raise SGA_TARGET online, without a restart, up to SGA_MAX_SIZE. But SGA_MAX_SIZE itself is fixed when the instance starts. To change it, you need a restart. So leave yourself a little room to grow.",
+            "image": "/courses/oracle/memory/12.webp"
+          },
+          {
+            "label": "The buffer cache",
+            "heading": "The biggest pool: the buffer cache",
+            "text": "Let's look at the pools one by one, starting with the biggest. The buffer cache holds copies of data blocks. When it's big enough, the blocks your shop uses all day, like popular products and recent orders, stay in memory, and most reads never touch the disk. When it's too small, blocks are pushed out, and read back from disk again a few seconds later. You'll often hear about the buffer cache hit ratio. Be careful with it. A 99% hit ratio can still hide a terrible query that reads millions of blocks. Oracle's advisor, which we'll see soon, is a much better guide.",
+            "image": "/courses/oracle/memory/13.webp"
+          },
+          {
+            "label": "The shared pool",
+            "heading": "Parsed SQL and the dictionary",
+            "text": "Next, the shared pool. It keeps parsed SQL and execution plans in the library cache, and facts about tables and users in the dictionary cache. If it's too small, Oracle keeps throwing plans away and hard parsing them again, which burns CPU. And when it can't find a big enough piece of free memory at all, you get the famous error, ORA-04031, unable to allocate shared memory. But here's an important tip. If an application builds a new SQL text for every customer, instead of using bind variables, no shared pool is ever big enough. Fix the SQL first, then size the pool.",
+            "image": "/courses/oracle/memory/14.webp"
+          },
+          {
+            "label": "The smaller pools",
+            "heading": "Large, Java, streams, log, In-Memory",
+            "text": "Now the smaller pools. The large pool is for big, one-off memory needs: RMAN backups and restores, parallel queries, and shared server sessions. Without it, those jobs would take memory from the shared pool. The Java pool is for Java code running inside the database. The streams pool is used by Data Pump and replication tools. The log buffer holds redo for a moment before the log writer saves it. Oracle sizes it for you, and you rarely need to touch it. And finally, there's the optional In-Memory area, which keeps tables in a column format for fast reports. It's sized on its own, with INMEMORY_SIZE, and it's not moved around by MMAN.",
+            "image": "/courses/oracle/memory/15.webp"
+          },
+          {
+            "label": "The PGA",
+            "heading": "Private memory, shared budget",
+            "text": "Now the private memory. Every PGA is private, but Oracle manages them together with one number, PGA_AGGREGATE_TARGET. It's the amount you'd like all PGAs to use in total. Watch what happens as the shop gets busy. A few sessions start sorting, and each gets a generous work area. Then the evening reports start, and many sessions sort at the same time. To stay near the target, Oracle gives each new work area less memory. Nobody is refused, but everyone gets a smaller desk. That's why it's called a target, not a limit.",
+            "image": "/courses/oracle/memory/16.webp"
+          },
+          {
+            "label": "When a sort fits",
+            "heading": "The best case: optimal",
+            "text": "Let's zoom into a single sort. Amara runs a report: all of today's orders, sorted by total. The rows arrive in the work area in her PGA. Here, the work area is big enough for all of them. So Oracle sorts them in memory, and sends them straight back. No disk at all. Oracle calls this an optimal execution, and it's what you want for nearly every sort.",
+            "image": "/courses/oracle/memory/17.webp"
+          },
+          {
+            "label": "When a sort doesn't fit",
+            "heading": "Spilling to disk: one-pass and multi-pass",
+            "text": "Now the same report on a busy evening, when the work area only has room for a third of the rows. Oracle fills the work area, sorts that piece, and writes it to the temporary tablespace on disk. Then the next piece, and the next. At the end, it reads the sorted pieces back from disk once, and merges them into the result. That's called a one-pass execution. It works, but every row went to disk and back. If the work area is so small that even the merge doesn't fit, Oracle has to go to disk and back again, and again. That's a multi-pass execution, and it can make a report many times slower. So a healthy PGA means almost all sorts are optimal, a few are one-pass, and multi-pass is close to zero.",
+            "image": "/courses/oracle/memory/18.webp"
+          },
+          {
+            "label": "The hard limit",
+            "heading": "The safety net: pga_aggregate_limit",
+            "text": "A target can be overshot. Some memory can't be shrunk, for example a PL/SQL program that loads a huge collection into memory. One runaway session could eat the whole server. That's why, since 12c, Oracle has a hard limit too: PGA_AGGREGATE_LIMIT. By default, it's the biggest of 2 GB, twice the target, or 3 MB for each process. Here, that's twice our target. If all the PGAs together go over the limit, Oracle steps in. It stops the sessions using the most memory that can't be shrunk, with the error ORA-04036. The rest of the database stays safe. If your server can't afford twice the target on top of the SGA, set the limit yourself.",
+            "image": "/courses/oracle/memory/19.webp"
+          },
+          {
+            "label": "Count your sessions",
+            "heading": "The quiet memory: idle sessions",
+            "text": "There's one more thing people forget: the number of sessions. Even a session that's doing nothing has a PGA, often a few megabytes, sometimes much more. Our shop's application servers open connection pools, and say together they keep 500 sessions open all day. 500 times even 10 MB is 5 GB, before a single sort runs. So when you size the PGA, count the sessions, not just the work. And if an application opens thousands of connections it never uses, the best fix is a smaller connection pool, not more memory.",
+            "image": "/courses/oracle/memory/20.webp"
+          },
+          {
+            "label": "Check what you have",
+            "heading": "Your memory settings",
+            "text": "Enough theory. Let's check a real database. Connect as a database administrator, and type SHOW PARAMETER target. Here are the memory lines. MEMORY_TARGET is 0, so automatic memory management is off. SGA_TARGET is 40 GB, and PGA_AGGREGATE_TARGET is 10 GB. That's automatic shared memory management, exactly what we planned. Next, SHOW PARAMETER sga_max_size tells you the ceiling, here 46 GB.",
+            "image": "/courses/oracle/memory/21.webp"
+          },
+          {
+            "label": "Check what you have",
+            "heading": "What the SGA and PGA really use",
+            "text": "Settings are one thing; real use is another. The view V$SGAINFO shows how the SGA is shared out right now: the buffer cache, the shared pool and the other pools. For the private side, V$PGASTAT shows the target, how much PGA is allocated right now, the highest it has ever been since startup, and the over-allocation count. If that count keeps growing, your target is too small for the workload, and Oracle can't keep its promise.",
+            "image": "/courses/oracle/memory/22.webp"
+          },
+          {
+            "label": "Oracle's advisors",
+            "heading": "Ask Oracle: what if the SGA changed?",
+            "text": "Now the best part. Oracle quietly runs experiments on your real workload, and keeps the results in advisor views. V$SGA_TARGET_ADVICE answers the question: what if the SGA were smaller or bigger? Each row is a possible size, and the estimated database time for the same work. Today, at 40 GB, that's 100. At 20 GB, everything would take 58% longer. At 50 GB, we'd save about 7%. And beyond 60 GB, almost nothing. The curve flattens out. That flat part is where extra memory is wasted. Our 40 GB is close to the bend, so it's a good size.",
+            "image": "/courses/oracle/memory/23.webp"
+          },
+          {
+            "label": "Oracle's advisors",
+            "heading": "Ask Oracle: what if the PGA changed?",
+            "text": "The PGA has its own advisor, V$PGA_TARGET_ADVICE. For each possible target, it estimates the cache hit percentage, which is how much sorting and hashing could be done in memory, and the over-allocation count. Read it like this: find the smallest target where the over-allocation count is zero, and the hit percentage stops climbing. Below 5 GB, Oracle couldn't even keep its promise. At 10 GB, we're at 97%, and doubling it would only add one more. So 10 GB is right for the shop. There are more advisors too, for the buffer cache and the shared pool on their own, and they're all read the same way.",
+            "image": "/courses/oracle/memory/24.webp"
+          },
+          {
+            "label": "Changing memory",
+            "heading": "Change it safely",
+            "text": "Suppose the advisors say we need more PGA. Before any change, take a copy of the parameter file, so you can always go back. CREATE PFILE FROM SPFILE writes a readable copy. Then, PGA_AGGREGATE_TARGET can change online. With SCOPE=BOTH, it changes right now, and it's saved in the spfile for the next restart. SGA_TARGET can also grow online, but only up to SGA_MAX_SIZE. And SGA_MAX_SIZE itself only takes effect after a restart, so you set it with SCOPE=SPFILE, and plan a restart. One change at a time, and watch the advisors again after a few days.",
+            "image": "/courses/oracle/memory/25.webp"
+          },
+          {
+            "label": "Huge pages on Linux",
+            "heading": "Big memory needs big pages",
+            "text": "On Linux, there's one more setting that matters a lot for big SGAs: huge pages. Normally, Linux hands out memory in tiny 4 KB pages. A 40 GB SGA is about 10 million of them, and Linux must keep a table entry for every one, in every process that uses the SGA. With hundreds of sessions, those tables alone can eat gigabytes, and the CPU spends time looking things up. Huge pages are 2 MB each. The same SGA needs only about 20,000. The tables shrink, the SGA is locked in memory, and it can never be swapped out. That's why production Oracle on Linux almost always uses huge pages.",
+            "image": "/courses/oracle/memory/26.webp"
+          },
+          {
+            "label": "Huge pages on Linux",
+            "heading": "Turning huge pages on",
+            "text": "Setting it up is a job for the Linux administrator and you together. You reserve enough huge pages for the whole SGA, plus a little spare. In Oracle, set USE_LARGE_PAGES to ONLY, so the instance refuses to start rather than quietly running without them. Oracle also recommends turning off transparent huge pages, a different Linux feature that causes memory delays for databases. Two things to remember. Huge pages only hold the SGA, never the PGA. And this is exactly why automatic memory management, with MEMORY_TARGET, doesn't fit big Linux servers: it can't use huge pages at all.",
+            "image": "/courses/oracle/memory/27.webp"
+          },
+          {
+            "label": "Standalone or pluggable?",
+            "heading": "Memory in a container database",
+            "text": "In our last video, we met standalone and pluggable databases. What changes for memory? In a standalone database, everything we've done today applies to one database. The whole SGA is its own. In a container database, you still size one SGA and one PGA target, at the container level, exactly the same way. But that memory is shared by all the pluggable databases inside. The root takes a little, and then the shop and the HR database use whatever they need from the rest.",
+            "image": "/courses/oracle/memory/28.webp"
+          },
+          {
+            "label": "Standalone or pluggable?",
+            "heading": "Stopping a noisy neighbour",
+            "text": "Sharing brings a new problem: the noisy neighbour. On sale day, the shop PDB grows and grows, and the HR database is squeezed out of the buffer cache. Since 12c Release 2, you can fix this inside each PDB. SGA_TARGET, set inside a PDB, is a cap: the shop can't use more than that. SGA_MIN_SIZE is a guarantee: HR always keeps at least that much. And PGA_AGGREGATE_TARGET and PGA_AGGREGATE_LIMIT can be set per PDB too. For this to work, the container must use SGA_TARGET, not MEMORY_TARGET. In a standalone database, there are no neighbours, so you never need these.",
+            "image": "/courses/oracle/memory/29.webp"
+          },
+          {
+            "label": "Putting it together",
+            "heading": "Sizing Amara's shop, start to finish",
+            "text": "Let's put it all together for Amara's shop. 64 GB of RAM, an online workload, about 500 sessions. Step one: keep about 13 GB for Linux and everything else. Step two: split the remaining 51 GB 80/20. SGA_TARGET, 40 GB, with SGA_MAX_SIZE a little higher for room to grow. PGA_AGGREGATE_TARGET, 10 GB, which also covers our 500 idle sessions. Step three: check the limit. Twice the target is 20 GB, and 40 plus 20 would leave only 4 GB for Linux. That's too tight, so we set PGA_AGGREGATE_LIMIT to 14 GB ourselves. Step four: huge pages for the 40 GB SGA. And step five: after a week of real work, read the advisors, and adjust.",
+            "image": "/courses/oracle/memory/30.webp"
+          },
+          {
+            "label": "Common mistakes",
+            "heading": "Five ways to get it wrong",
+            "text": "Before we finish, five common mistakes. One: giving almost all the RAM to the SGA, and leaving nothing for the PGA and the operating system. Two: forgetting that hundreds of idle sessions still use memory. Three: using MEMORY_TARGET on a big Linux server, and losing huge pages. Four: changing memory without first saving a copy of the parameter file, and then the instance won't start. And five: chasing a perfect buffer cache hit ratio, instead of reading the advisors and fixing slow SQL.",
+            "caption": "All RAM to the SGA. Forgetting idle sessions. MEMORY_TARGET with huge pages. Changing without a pfile backup. Chasing the hit ratio."
+          },
+          {
+            "label": "Coming from PostgreSQL?",
+            "heading": "Same ideas, different knobs",
+            "text": "If you watched our PostgreSQL series, here's how it maps. Oracle's buffer cache is like shared_buffers. But PostgreSQL also leans on the operating system's file cache, so shared_buffers usually starts around a quarter of RAM, while Oracle caches most data itself, and its SGA gets much more. A work area is like work_mem. The big difference is that work_mem is a fixed amount for each sort, while PGA_AGGREGATE_TARGET is one budget for all of them, and Oracle shares it out for you. And huge pages help both databases on Linux.",
+            "caption": "Buffer cache = shared_buffers. Work area = work_mem. PGA target = one budget for every work area. Huge pages: both. Oracle caches most data itself; PostgreSQL also leans on the OS cache."
+          },
+          {
+            "label": "Recap",
+            "heading": "Size it, then measure",
+            "text": "Let's recap. The SGA is one shared area, and the PGA is private memory for each session. Keep about 20% of RAM for the operating system, then split the rest: about 80/20 for online systems, nearer half and half for reports. On real servers, use SGA_TARGET and PGA_AGGREGATE_TARGET, and let MMAN move granules between the pools. The PGA target is a goal, the PGA limit is the safety net, so make sure it fits in your RAM. Use huge pages on Linux. In a container database, size the memory once for the container, and use caps and guarantees for noisy neighbours. And always let Oracle's advisors tell you where the next gigabyte should go.",
+            "caption": "Keep about 20% for the OS. Online: 80/20 SGA/PGA. Use SGA_TARGET + PGA_AGGREGATE_TARGET. Set a sensible PGA limit. Huge pages on Linux. Read the advisors."
+          }
+        ]
       }
     ]
   }
