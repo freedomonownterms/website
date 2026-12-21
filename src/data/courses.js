@@ -1895,9 +1895,9 @@ export const courses = [
       {
         "n": 2,
         "slug": "architecture",
-        "youtubeId": "dbniGOzDG_8",
-        "uploaded": "2026-12-20T06:39:17Z",
-        "seconds": 1407,
+        "youtubeId": "Zh69O6X-zuc",
+        "uploaded": "2026-12-21T14:54:40Z",
+        "seconds": 1402,
         "title": "Oracle Database Architecture: What Happens When You Run SELECT, UPDATE and COMMIT",
         "description": "Follow one SELECT, one UPDATE and one COMMIT through Oracle's memory, processes and files: the instance and the database, the SGA and PGA, the listener, parsing, undo and redo, checkpoints, recovery, and how it all works in a pluggable (multitenant) database.",
         "chapters": [
@@ -1906,171 +1906,171 @@ export const courses = [
             "Welcome and today's plan"
           ],
           [
-            "0:59",
+            "0:54",
             "Why architecture matters"
           ],
           [
-            "1:43",
+            "1:38",
             "The big picture: instance + database"
           ],
           [
-            "2:27",
+            "2:22",
             "The files on disk"
           ],
           [
-            "3:07",
+            "3:02",
             "The SGA: shared memory"
           ],
           [
-            "3:39",
+            "3:34",
             "Background processes"
           ],
           [
-            "4:15",
+            "4:10",
             "Startup: nomount, mount, open"
           ],
           [
-            "4:52",
+            "4:47",
             "Clients"
           ],
           [
-            "5:15",
+            "5:10",
             "Connecting through the listener"
           ],
           [
-            "5:49",
+            "5:44",
             "Dedicated server and the PGA"
           ],
           [
-            "6:23",
+            "6:18",
             "The SELECT journey"
           ],
           [
-            "6:43",
+            "6:38",
             "Parse: syntax and semantic checks"
           ],
           [
-            "7:14",
+            "7:09",
             "Hard parse vs soft parse"
           ],
           [
-            "7:46",
+            "7:41",
             "Tip: bind variables"
           ],
           [
-            "8:14",
+            "8:09",
             "Execute: physical read"
           ],
           [
-            "8:43",
+            "8:38",
             "Logical read"
           ],
           [
-            "9:07",
+            "9:02",
             "Fetch, sorting and temp"
           ],
           [
-            "9:36",
+            "9:31",
             "A common mix-up: who reads blocks?"
           ],
           [
-            "9:56",
+            "9:51",
             "The UPDATE journey"
           ],
           [
-            "10:17",
+            "10:12",
             "Row locks"
           ],
           [
-            "10:41",
+            "10:36",
             "Undo: the before picture"
           ],
           [
-            "11:05",
+            "11:00",
             "Redo: the after picture"
           ],
           [
-            "11:38",
+            "11:33",
             "Read consistency"
           ],
           [
-            "12:08",
+            "12:03",
             "What happens at COMMIT"
           ],
           [
-            "12:36",
+            "12:31",
             "Fast commit"
           ],
           [
-            "13:06",
+            "13:01",
             "When LGWR writes"
           ],
           [
-            "13:30",
+            "13:25",
             "DBWn writes later"
           ],
           [
-            "13:57",
+            "13:52",
             "Checkpoints"
           ],
           [
-            "14:22",
+            "14:17",
             "Log switch and archiving"
           ],
           [
-            "14:53",
+            "14:48",
             "Rollback"
           ],
           [
-            "15:15",
+            "15:10",
             "Crash and instance recovery"
           ],
           [
-            "15:52",
+            "15:47",
             "PMON cleans up"
           ],
           [
-            "16:16",
+            "16:11",
             "Other SGA pools"
           ],
           [
-            "16:41",
+            "16:36",
             "Standalone (non-CDB) vs pluggable (CDB)"
           ],
           [
-            "17:22",
+            "17:17",
             "Inside a container database"
           ],
           [
-            "18:04",
+            "17:59",
             "What PDBs share, and what they don't"
           ],
           [
-            "18:45",
+            "18:40",
             "Connecting to a PDB"
           ],
           [
-            "19:24",
+            "19:19",
             "The journey inside a PDB"
           ],
           [
-            "20:07",
+            "20:02",
             "CDB startup and recovery"
           ],
           [
-            "20:43",
+            "20:38",
             "Standalone or pluggable: which one?"
           ],
           [
-            "21:16",
+            "21:11",
             "Coming from PostgreSQL?"
           ],
           [
-            "21:53",
+            "21:48",
             "The whole journey, replayed"
           ],
           [
-            "22:21",
+            "22:16",
             "Recap"
           ]
         ],
@@ -2078,7 +2078,7 @@ export const courses = [
           {
             "label": "Welcome back",
             "heading": "What happens inside Oracle when you run a query?",
-            "text": "Hi, hello everyone, and welcome back to our Oracle Database series. In the first video, we saw what Oracle is, where it came from, and its versions and editions. Today, we open the bonnet. We'll follow real SQL statements, a SELECT, an UPDATE and a COMMIT, as they travel through Oracle's memory, its processes and its files. And this time, everything is animated, so you can actually see where each step hits. By the end, you'll know exactly what happens between pressing Enter and seeing your result."
+            "text": "Hi, hello everyone, and welcome back to our Oracle Database series. In the first video, we saw what Oracle is, where it came from, and its versions and editions. Today, we open the bonnet. We'll follow real SQL statements, a SELECT, an UPDATE and a COMMIT, as they travel through Oracle's memory, its processes and its files. And you'll see exactly where each step hits. By the end, you'll know exactly what happens between pressing Enter and seeing your result."
           },
           {
             "label": "Today's plan",
