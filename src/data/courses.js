@@ -2683,6 +2683,354 @@ export const courses = [
             "caption": "Keep about 20% for the OS. Online: 80/20 SGA/PGA. Use SGA_TARGET + PGA_AGGREGATE_TARGET. Set a sensible PGA limit. Huge pages on Linux. Read the advisors."
           }
         ]
+      },
+      {
+        "n": 4,
+        "slug": "huge-pages",
+        "youtubeId": "hr5MiW_ou0k",
+        "uploaded": "2026-12-22T19:17:16Z",
+        "seconds": 1045,
+        "title": "Oracle Huge Pages Explained: How to Configure HugePages on Linux, Step by Step",
+        "description": "Why serious Oracle servers on Linux use huge pages, and how to set them up: page tables and the TLB, how many pages you need, memlock, vm.nr_hugepages, Transparent Huge Pages, USE_LARGE_PAGES, and how to check in the alert log that it all works.",
+        "chapters": [
+          [
+            "0:00",
+            "Welcome and today's plan"
+          ],
+          [
+            "0:51",
+            "A picture to keep in mind: the courier"
+          ],
+          [
+            "1:25",
+            "How Linux maps memory: pages and page tables"
+          ],
+          [
+            "1:55",
+            "The TLB"
+          ],
+          [
+            "2:27",
+            "The problem: a 40 GB SGA in 4 KB pages"
+          ],
+          [
+            "2:57",
+            "Page tables in every session"
+          ],
+          [
+            "3:32",
+            "Huge pages: 2 MB instead of 4 KB"
+          ],
+          [
+            "3:56",
+            "The TLB with huge pages"
+          ],
+          [
+            "4:27",
+            "Page tables shrink"
+          ],
+          [
+            "4:49",
+            "Four benefits"
+          ],
+          [
+            "5:14",
+            "Huge pages are for the SGA only"
+          ],
+          [
+            "5:45",
+            "Static huge pages vs Transparent Huge Pages (THP)"
+          ],
+          [
+            "6:20",
+            "Turning THP off: never or madvise"
+          ],
+          [
+            "6:53",
+            "AMM and huge pages do not mix"
+          ],
+          [
+            "7:29",
+            "How many huge pages: sga_max_size / 2 MB"
+          ],
+          [
+            "8:00",
+            "Every SGA on the server, and the 70% rule"
+          ],
+          [
+            "8:33",
+            "Step 1: check /proc/meminfo"
+          ],
+          [
+            "8:57",
+            "Step 2: memlock limits"
+          ],
+          [
+            "9:28",
+            "Step 3: vm.nr_hugepages and reboot"
+          ],
+          [
+            "10:01",
+            "Step 4: turn THP off"
+          ],
+          [
+            "10:26",
+            "Step 5: USE_LARGE_PAGES values"
+          ],
+          [
+            "11:01",
+            "TRUE with too few huge pages"
+          ],
+          [
+            "11:31",
+            "ONLY with too few huge pages: ORA-27137"
+          ],
+          [
+            "11:54",
+            "Setting ONLY and restarting"
+          ],
+          [
+            "12:15",
+            "Checking the alert log"
+          ],
+          [
+            "12:50",
+            "Checking /proc/meminfo and PageTables"
+          ],
+          [
+            "13:13",
+            "Too many huge pages: wasted memory"
+          ],
+          [
+            "13:38",
+            "Growing the SGA in the right order"
+          ],
+          [
+            "14:11",
+            "Standalone vs container database"
+          ],
+          [
+            "14:43",
+            "Worked example: a 64 GB server"
+          ],
+          [
+            "15:24",
+            "Five common mistakes"
+          ],
+          [
+            "15:52",
+            "Coming from PostgreSQL?"
+          ],
+          [
+            "16:24",
+            "Recap"
+          ]
+        ],
+        "sections": [
+          {
+            "label": "Welcome back",
+            "heading": "Huge pages: the setting big Oracle servers never skip",
+            "text": "Hi, hello everyone, and welcome back to our Oracle Database series. In the memory video, we gave huge pages just one minute. Today, they get a whole video. On almost every serious Oracle server running on Linux, huge pages are switched on, and when they're missing, a busy database can waste gigabytes of RAM and a lot of CPU, without a single error message. By the end of this video, you'll understand why, and you'll be able to set them up yourself, step by step, and check that they really work."
+          },
+          {
+            "label": "Today's plan",
+            "heading": "Six steps to huge pages",
+            "text": "Here's our plan. First, how Linux hands out memory in small pieces called pages. Second, the TLB, the CPU's little shortcut for finding them. Third, the problem this creates for a big SGA with hundreds of sessions. Fourth, what huge pages are, and why they help Oracle so much. Fifth, how to set them up on Linux, one step at a time. And sixth, how to check that they work, and the mistakes people make.",
+            "image": "/courses/oracle/huge-pages/02.webp"
+          },
+          {
+            "label": "A picture to keep in mind",
+            "heading": "A courier and an address book",
+            "text": "Picture a courier delivering parcels in a huge city. To find each address, the courier uses an address book. If the book has one entry for every single house, it's enormous, and looking things up is slow. The courier keeps a small notebook of recent addresses, but it only has room for a few, so most lookups go back to the big book. Now imagine an address book with one entry per street instead. It's tiny, and the few streets you deliver to fit in the notebook. That's the whole idea of huge pages. Houses are normal 4 KB pages. Streets are 2 MB huge pages.",
+            "image": "/courses/oracle/huge-pages/03.webp"
+          },
+          {
+            "label": "How Linux maps memory",
+            "heading": "Every address goes through a page table",
+            "text": "Let's see what really happens. An Oracle server process never sees physical memory directly. It works with virtual addresses, its own private map. Linux cuts physical RAM into pages, normally 4 KB each. For every page a process uses, Linux keeps an entry in that process's page table, which says: this virtual page lives at that physical spot. So every time Oracle reads a block in the buffer cache, the CPU has to translate the address first, through the page table.",
+            "image": "/courses/oracle/huge-pages/04.webp"
+          },
+          {
+            "label": "The CPU's shortcut",
+            "heading": "The TLB remembers recent translations",
+            "text": "Walking the page table for every single memory access would be far too slow. So the CPU keeps a tiny cache of recent translations, called the translation lookaside buffer, or TLB. If the translation is in the TLB, that's a hit, and it's almost free. If it isn't, that's a miss, and the CPU has to walk the page table in memory, which costs time on every miss. The catch is size. A TLB only holds a couple of thousand entries. With 4 KB pages, that covers only about 8 MB of memory.",
+            "image": "/courses/oracle/huge-pages/05.webp"
+          },
+          {
+            "label": "The problem",
+            "heading": "A 40 GB SGA in 4 KB pieces",
+            "text": "Now think about Amara's shop database, with a 40 GB SGA. Cut into 4 KB pages, that's about 10.5 million pages. A TLB that covers 8 MB can't even begin to cover 40 GB. So when sessions jump around the buffer cache, almost every new block means a TLB miss, and a page table walk. Each miss is small, but on a busy server they happen billions of times. That's CPU time spent finding memory, instead of running your SQL.",
+            "image": "/courses/oracle/huge-pages/06.webp"
+          },
+          {
+            "label": "The problem",
+            "heading": "Every session builds its own map",
+            "text": "There's a second, bigger problem. The SGA is shared memory, but page tables are not shared. Every dedicated server process keeps its own page table entries for the parts of the SGA it touches. Each entry is eight bytes, so mapping the whole 40 GB SGA takes about 80 MB, for one process. Now multiply by 500 sessions. In the worst case, that's up to 40 GB of page tables, just to describe the same SGA again and again. On a 64 GB server, that pushes Linux into swapping, and everything slows to a crawl.",
+            "image": "/courses/oracle/huge-pages/07.webp"
+          },
+          {
+            "label": "The fix",
+            "heading": "Huge pages: 2 MB instead of 4 KB",
+            "text": "Huge pages fix both problems at once. On most Intel and AMD servers, a huge page is 2 MB, the same as 512 normal pages. Now the same 40 GB SGA needs only about 20,000 pages, instead of 10.5 million. That's 512 times fewer entries. Linux can also use 1 GB huge pages, but for Oracle, 2 MB is the normal choice.",
+            "image": "/courses/oracle/huge-pages/08.webp"
+          },
+          {
+            "label": "The fix",
+            "heading": "The TLB now covers gigabytes",
+            "text": "Watch what happens to the TLB. With 4 KB pages, its couple of thousand entries covered about 8 MB, and the page table had over 10 million entries for the SGA. Switch to huge pages, and each TLB entry now covers 2 MB. The same TLB covers about 4 GB, and the page table shrinks to about 20,000 entries. Far fewer misses, and when a miss does happen, the walk is shorter. Less CPU is spent finding memory, and more is spent on your queries.",
+            "image": "/courses/oracle/huge-pages/09.webp"
+          },
+          {
+            "label": "The fix",
+            "heading": "Page tables shrink from gigabytes to megabytes",
+            "text": "And the page tables? With huge pages, each process needs about 20,000 entries for the whole SGA, which is about 160 KB, instead of 80 MB. 500 sessions now need about 80 MB in total, instead of up to 40 GB. The swapping stops, and the memory goes back to where it belongs: the SGA, the PGA, and the operating system.",
+            "image": "/courses/oracle/huge-pages/10.webp"
+          },
+          {
+            "label": "The fix",
+            "heading": "Four reasons Oracle loves huge pages",
+            "text": "Let's sum up the benefits. One: fewer TLB misses, because each entry covers 2 MB. Two: tiny page tables, even with hundreds of sessions. Three: huge pages are locked in memory, so Linux never swaps the SGA out to disk. And four: less work for the kernel, because it has 20,000 pages to look after instead of 10 million. Together, that means steadier performance, especially on servers with a big SGA and many connections.",
+            "image": "/courses/oracle/huge-pages/11.webp"
+          },
+          {
+            "label": "Who can use them",
+            "heading": "Huge pages are for the SGA only",
+            "text": "One important detail. Huge pages are set aside as a separate pool, when the server boots. Only shared memory can use that pool, which for Oracle means the SGA. The PGA, the operating system, and every other program use normal pages. So every huge page you reserve is taken away from everything else, whether Oracle uses it or not. Reserve too few, and part of the SGA misses out. Reserve too many, and that memory just sits there, wasted. We'll size it exactly in a moment.",
+            "image": "/courses/oracle/huge-pages/12.webp"
+          },
+          {
+            "label": "Two kinds of huge pages",
+            "heading": "Static huge pages vs Transparent Huge Pages",
+            "text": "Linux has two kinds of huge pages, and people mix them up all the time. Static huge pages, also called HugeTLB pages, are reserved once at boot. You choose exactly how many, and Oracle puts its SGA in them. Transparent Huge Pages, or THP, are different. The kernel builds them and splits them on the fly, in the background, mainly for private memory. For databases, that background work can cause sudden pauses and odd memory use. So Oracle's advice is simple: use static huge pages for the SGA, and turn transparent huge pages off.",
+            "image": "/courses/oracle/huge-pages/13.webp"
+          },
+          {
+            "label": "Two kinds of huge pages",
+            "heading": "Turning THP off: check your kernel",
+            "text": "Exactly how you turn transparent huge pages off depends on your kernel. On Red Hat, and on Oracle Linux with older kernels, the usual setting is transparent_hugepage=never, on the kernel command line, followed by a reboot. On Oracle Linux with the Unbreakable Enterprise Kernel, release 7 or later, Oracle's own guide recommends madvise instead, which means only programs that ask for them get transparent huge pages, and the Oracle preinstall package sets that for you. Either way, read the install guide for your exact release.",
+            "image": "/courses/oracle/huge-pages/14.webp"
+          },
+          {
+            "label": "Memory modes",
+            "heading": "AMM and huge pages do not mix",
+            "text": "Remember the three ways to manage memory from the memory video? This is where that choice matters. With automatic memory management, AMM, you set MEMORY_TARGET, and Oracle builds the SGA from files in /dev/shm. Those files can't use huge pages. So with AMM, you get no huge pages at all. With automatic shared memory management, ASMM, you set SGA_TARGET and PGA_AGGREGATE_TARGET. The SGA is normal shared memory, and it fits perfectly in the huge page pool. That's why big Linux servers use ASMM.",
+            "image": "/courses/oracle/huge-pages/15.webp"
+          },
+          {
+            "label": "How many do you need?",
+            "heading": "Size the pool for sga_max_size",
+            "text": "So how many huge pages do you need? The rule is simple. Divide the SGA by the huge page size. But use SGA_MAX_SIZE, not SGA_TARGET, because on Linux Oracle creates the whole SGA up to its maximum when it starts. Amara's shop has SGA_MAX_SIZE of 44 GB. 44 GB divided by 2 MB is 22,528 pages. Add a few extra for safety, and we'll reserve 22,600.",
+            "image": "/courses/oracle/huge-pages/16.webp"
+          },
+          {
+            "label": "How many do you need?",
+            "heading": "Add up every SGA on the server",
+            "text": "If more than one instance runs on the server, add them all up. Every database instance has its own SGA, and if you use Automatic Storage Management, the ASM instance has a small SGA of its own too. The pool must hold the sum of all of them, plus a little extra. And here's a safety check from Oracle's own install guide: keep at least 30% of the RAM for normal pages, so don't reserve more than about 70% as huge pages. Our 22,600 pages is about 44 GB, just under 70% of 64 GB.",
+            "image": "/courses/oracle/huge-pages/17.webp"
+          },
+          {
+            "label": "Set them up: step 1",
+            "heading": "Look before you change",
+            "text": "Time to set it up. Log in to the server, and first, look at what you have. Running grep Huge /proc/meminfo shows the huge page counters. HugePages_Total is 0, so none are reserved yet, and Hugepagesize is 2,048 KB, which is 2 MB. Then check transparent huge pages. The word in square brackets is the active setting. Here it says always, so they're on, and we'll need to change that too.",
+            "image": "/courses/oracle/huge-pages/18.webp"
+          },
+          {
+            "label": "Set them up: step 2",
+            "heading": "Let Oracle lock the memory",
+            "text": "Step two: memory lock limits. Huge pages are locked in memory, so the oracle user must be allowed to lock that much. As root, edit limits.conf, in /etc/security, and add a soft and a hard memlock line for the oracle user, in kilobytes. It must be at least as big as the huge page pool. Oracle's install guide gives this exact example for a 64 GB server, about 90% of the RAM. Log in again as oracle, and ulimit -l shows the new value.",
+            "image": "/courses/oracle/huge-pages/19.webp"
+          },
+          {
+            "label": "Set them up: step 3",
+            "heading": "Reserve the pool with vm.nr_hugepages",
+            "text": "Step three: reserve the pool. Create a small file in /etc/sysctl.d, with one line: vm.nr_hugepages = 22600. Then reboot. You can apply it without a reboot, but on a server that has been running for a while, memory is broken into small pieces, and Linux may not find enough free 2 MB blocks. A reboot reserves the pages first, before anything else grabs the memory. After the reboot, HugePages_Total shows 22,600, all of them free, waiting for Oracle.",
+            "image": "/courses/oracle/huge-pages/20.webp"
+          },
+          {
+            "label": "Set them up: step 4",
+            "heading": "Turn THP off",
+            "text": "Step four: transparent huge pages. On a Red Hat-style system with an older kernel, add transparent_hugepage=never to the kernel command line. The grubby tool does that for every installed kernel. Reboot, and check the file again. Now the square brackets are around never. On Oracle Linux with release 7 of the Unbreakable Enterprise Kernel or later, use madvise instead, as we saw. You can do this step together with step three, and reboot just once.",
+            "image": "/courses/oracle/huge-pages/21.webp"
+          },
+          {
+            "label": "Set them up: step 5",
+            "heading": "Tell Oracle what to do: USE_LARGE_PAGES",
+            "text": "Step five is inside Oracle. The parameter USE_LARGE_PAGES decides what the instance does at startup. TRUE is the default on most systems: use huge pages if there are any, and put the rest of the SGA in normal pages. ONLY means all of the SGA must fit in huge pages, or the instance refuses to start, and that's what Oracle recommends for steady performance. AUTO asks Linux for more huge pages at startup when there aren't enough. AUTO_ONLY does the same, but fails if it can't get them all, and it's the default on Exadata. And FALSE means never use them.",
+            "image": "/courses/oracle/huge-pages/22.webp"
+          },
+          {
+            "label": "TRUE or ONLY?",
+            "heading": "Too few huge pages with TRUE",
+            "text": "Why does Oracle prefer ONLY? Imagine someone grows the SGA, but forgets the huge pages. The pool has 18,000 pages, and the SGA needs 22,500. With TRUE, the instance starts happily. It fills every huge page, and quietly puts the rest of the SGA in normal pages. Nothing fails. But part of the SGA now has all the old problems, and the database is slower, with no error to tell you why. The only clue is a warning in the alert log.",
+            "image": "/courses/oracle/huge-pages/23.webp"
+          },
+          {
+            "label": "TRUE or ONLY?",
+            "heading": "Too few huge pages with ONLY",
+            "text": "Now the same mistake with ONLY. The instance looks at the pool, sees that the SGA won't fit, and refuses to start, with ORA-27137: unable to allocate large pages. That sounds worse, but it's actually better. You find the problem straight away, during a planned restart, instead of weeks later as a mystery slowdown. Fix the pool, start again, and the whole SGA is in huge pages.",
+            "image": "/courses/oracle/huge-pages/24.webp"
+          },
+          {
+            "label": "Set them up: step 5",
+            "heading": "Set ONLY and restart",
+            "text": "So, connect as a database administrator, and set USE_LARGE_PAGES to ONLY, in the spfile. It's a static parameter, so it needs a restart. Before you restart, check that SGA_TARGET and SGA_MAX_SIZE are what you expect, and that MEMORY_TARGET is 0. Then shut it down, and start it up again. If the database opens, the whole SGA is in huge pages.",
+            "image": "/courses/oracle/huge-pages/25.webp"
+          },
+          {
+            "label": "Check it worked",
+            "heading": "The alert log tells the truth",
+            "text": "Now prove it. Every time the instance starts, Oracle writes a small table to the alert log, showing which page sizes it used for the SGA. Search for \"Supported system pagesize\". The 4 KB line shows only a handful of pages, for tiny bits of memory. The 2 MB line is the one that matters. Expected pages and allocated pages should match. If allocated is lower, part of the SGA is in normal pages. On older versions, look for the \"Large Pages Information\" section instead, which ends with a recommendation if more pages are needed.",
+            "image": "/courses/oracle/huge-pages/26.webp"
+          },
+          {
+            "label": "Check it worked",
+            "heading": "And on the Linux side",
+            "text": "Then look from the Linux side. After startup, HugePages_Free has dropped, because the SGA is now sitting in the pool. If some pages show as reserved, Oracle has claimed them but not touched them yet; they're still Oracle's. What you don't want is lots of free pages that nobody uses. And finally, grep PageTables. With huge pages in place, the page tables stay small, even with hundreds of sessions connected.",
+            "image": "/courses/oracle/huge-pages/27.webp"
+          },
+          {
+            "label": "Wasted memory",
+            "heading": "Too many huge pages",
+            "text": "The opposite mistake is just as common. Someone shrinks the SGA, or moves a database to another server, and forgets the pool. Now thousands of huge pages sit free. The PGA can't use them, and neither can Linux or any other program. Here, more than 6,000 pages, about 12 GB, are simply wasted, while the PGA might be short of memory. So whenever the SGA changes, the huge page pool changes with it.",
+            "image": "/courses/oracle/huge-pages/28.webp"
+          },
+          {
+            "label": "Changing the SGA later",
+            "heading": "Grow the SGA in the right order",
+            "text": "So when Amara's shop grows, and the SGA needs to grow too, do it in the right order. First, work out the new number of huge pages from the new SGA_MAX_SIZE. Second, raise vm.nr_hugepages, and the memlock limit if needed. Third, reboot, or apply the setting live if enough memory is free. Fourth, raise SGA_MAX_SIZE and SGA_TARGET in the spfile. And fifth, restart the database, and check the alert log. With USE_LARGE_PAGES set to ONLY, getting this order wrong shows up at once, instead of hiding.",
+            "image": "/courses/oracle/huge-pages/29.webp"
+          },
+          {
+            "label": "Standalone or pluggable?",
+            "heading": "Huge pages in a container database",
+            "text": "Does any of this change for pluggable databases? Not much. A standalone database has one SGA, so you size the pool for its SGA_MAX_SIZE. A container database also has just one SGA, shared by all its pluggable databases. So you size the pool once, for the container. Adding a new PDB doesn't need more huge pages, as long as the container's SGA stays the same. The caps and guarantees you set inside each PDB just share out memory that's already in huge pages.",
+            "image": "/courses/oracle/huge-pages/30.webp"
+          },
+          {
+            "label": "Putting it together",
+            "heading": "Huge pages for Amara's shop, start to finish",
+            "text": "Let's put it all together for Amara's shop. 64 GB of RAM, SGA_TARGET 40 GB, SGA_MAX_SIZE 44 GB. One: the pool is 44 GB divided by 2 MB, plus a little, so 22,600 huge pages, just under 70% of the RAM. Two: memlock for the oracle user, about 90% of the RAM. Three: transparent huge pages off, or madvise on the newest Oracle Linux kernels. Four: reboot. Five: USE_LARGE_PAGES = ONLY, and restart the database. And six: check the alert log, and /proc/meminfo. That's it. Do it once, properly, and the shop runs smoother every single day.",
+            "image": "/courses/oracle/huge-pages/31.webp"
+          },
+          {
+            "label": "Common mistakes",
+            "heading": "Five ways to get it wrong",
+            "text": "Before we finish, five common mistakes. One: using MEMORY_TARGET, and wondering why huge pages are never used. Two: sizing the pool for SGA_TARGET, when Oracle needs SGA_MAX_SIZE. Three: forgetting the memlock limit, so Oracle can't lock the pages. Four: leaving transparent huge pages switched on where your guide says never. And five: changing the SGA, and forgetting to change the pool with it, so pages are either missing or wasted.",
+            "caption": "MEMORY_TARGET with huge pages. Sizing for sga_target, not sga_max_size. Forgetting memlock. Leaving THP on. Changing the SGA but not the pool."
+          },
+          {
+            "label": "Coming from PostgreSQL?",
+            "heading": "Same pages, similar switch",
+            "text": "If you watched our PostgreSQL series, this will feel familiar. PostgreSQL has a setting called huge_pages, with three values. The default, \"try\", uses huge pages if it can, just like TRUE in Oracle. \"on\" refuses to start without them, just like ONLY. And \"off\" never uses them. The Linux side is exactly the same: vm.nr_hugepages, and transparent huge pages off. The only difference is what you size the pool for: shared_buffers and PostgreSQL's other shared memory, instead of the SGA.",
+            "caption": "huge_pages = try is like TRUE. huge_pages = on is like ONLY. huge_pages = off is like FALSE. Size the pool for shared_buffers and friends."
+          },
+          {
+            "label": "Recap",
+            "heading": "Fewer, bigger pages, steadier Oracle",
+            "text": "Let's recap. Linux normally maps memory in 4 KB pages, so a big SGA needs millions of page table entries in every session, and the CPU's TLB can't keep up. Huge pages are 2 MB, 512 times fewer entries, locked in RAM, and never swapped. Size the pool for SGA_MAX_SIZE, for every instance on the server, and keep at least 30% of the RAM in normal pages. Use ASMM, not AMM. Set the memlock limit, deal with transparent huge pages, and reboot. Set USE_LARGE_PAGES to ONLY. And always check the alert log after a restart.",
+            "caption": "4 KB pages = millions of entries and TLB misses. 2 MB huge pages = 512x fewer. Pool = sga_max_size / 2 MB. ASMM, not AMM. THP off. USE_LARGE_PAGES = ONLY. Check the alert log."
+          }
+        ]
       }
     ]
   }
