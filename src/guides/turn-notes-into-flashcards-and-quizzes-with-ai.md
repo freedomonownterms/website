@@ -1,6 +1,6 @@
 ---
 title: "How to Turn Your Notes into Flashcards and Quizzes with AI"
-description: Turn lecture notes, textbook chapters and PDFs into flashcards and practice quizzes in minutes with ChatGPT, Gemini, Claude or NotebookLM, then import them into Anki or Quizlet.
+description: Turn lecture notes, textbook chapters and PDFs into flashcards and practice quizzes in minutes with ChatGPT, Gemini, Claude or Gemini Notebook, then import them into Anki or Quizlet.
 date: 2026-11-03
 category: Students
 readTime: 5 min read
@@ -43,11 +43,11 @@ Answer honestly, without peeking. Then ask for a second quiz focused only on wha
 
 > Make 5 new questions on the topics I got wrong.
 
-## Method 4: Use NotebookLM for your own sources
+## Method 4: Use Gemini Notebook for your own sources
 
-**NotebookLM** is a free Google tool that answers using **only the sources you upload**, such as PDFs, slides, Google Docs, websites or YouTube videos. That makes it a strong choice for studying, because it stays close to your course material and shows which source each answer comes from.
+**Gemini Notebook** (formerly NotebookLM) is a free Google tool that answers using **only the sources you upload**, such as PDFs, slides, Google Docs, websites or YouTube videos. That makes it a strong choice for studying, because it stays close to your course material and shows which source each answer comes from.
 
-1. Go to notebooklm.google.com and sign in with a Google account.
+1. Go to notebook.google.com and sign in with a Google account.
 2. Create a notebook and upload your lecture slides, notes or readings.
 3. In the **Studio** panel, choose **Flashcards** or **Quiz** to generate them from your sources.
 

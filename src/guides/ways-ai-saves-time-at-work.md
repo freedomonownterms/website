@@ -10,7 +10,7 @@ You don't need to be technical to get real value from AI. These five everyday ta
 
 ## 1. Summarizing long documents
 
-Paste a long report, contract, or email thread into an assistant like **Claude** or **ChatGPT** and ask for the key points, decisions, and deadlines. For a whole folder of documents, try **NotebookLM**.
+Paste a long report, contract, or email thread into an assistant like **Claude** or **ChatGPT** and ask for the key points, decisions, and deadlines. For a whole folder of documents, try **Gemini Notebook** (formerly NotebookLM).
 
 ## 2. Meeting notes and action items
 

@@ -1,6 +1,6 @@
 ---
 title: "How to Summarise Long PDFs and Documents with AI"
-description: Get the key points from reports, contracts, research papers and textbooks in minutes using ChatGPT, Gemini, Claude or NotebookLM, plus how to check the summary is accurate.
+description: Get the key points from reports, contracts, research papers and textbooks in minutes using ChatGPT, Gemini, Claude or Gemini Notebook, plus how to check the summary is accurate.
 date: 2026-11-03
 category: Productivity
 readTime: 5 min read
@@ -15,7 +15,7 @@ AI can read the whole document and give you the key points in seconds. Used care
 | Tool | Best for |
 |---|---|
 | **ChatGPT, Gemini, Claude or Copilot** | Summarising one document quickly and asking questions about it |
-| **NotebookLM** (free, from Google) | Working across several documents, with answers linked to the exact passage in your sources |
+| **Gemini Notebook** (formerly NotebookLM; free, from Google) | Working across several documents, with answers linked to the exact passage in your sources |
 
 Most major assistants let you **upload a PDF** on their free plans, with limits on file size and how many uploads you can do. Look for the paperclip or **+** button next to the message box. If uploading isn't available, you can copy and paste the text instead.
 
@@ -56,7 +56,7 @@ Ask the AI to show its evidence:
 
 > For each point in your summary, give the page number or section and a short direct quote from the document that supports it.
 
-Then **open the document and check the quotes**, especially for anything you'll act on, quote or rely on. NotebookLM makes this easier because its answers link to the exact passage in your source.
+Then **open the document and check the quotes**, especially for anything you'll act on, quote or rely on. Gemini Notebook makes this easier because its answers link to the exact passage in your source.
 
 **Always read the original yourself for:**
 - Legal agreements and contracts before you sign
@@ -84,7 +84,7 @@ Uploading a document to an AI tool sends it to that company's servers. Before yo
 ## Frequently asked questions
 
 **Can free AI tools summarise PDFs?**
-Yes. ChatGPT, Gemini, Claude, Copilot and NotebookLM all handle PDFs on their free plans, with limits on file size and daily use.
+Yes. ChatGPT, Gemini, Claude, Copilot and Gemini Notebook all handle PDFs on their free plans, with limits on file size and daily use.
 
 **How long a document can AI summarise?**
 It depends on the tool, and limits keep growing. Many assistants can handle documents of hundreds of pages, but for very long files, splitting them into sections gives better, more detailed summaries.

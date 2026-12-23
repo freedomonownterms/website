@@ -93,7 +93,7 @@ AI can be **confidently wrong**: it sometimes invents facts, dates, formulas and
 
 - **Check important facts** against your textbook, notes or a trusted source.
 - **Never cite a source** the AI gives you without opening it and confirming it says what the AI claims.
-- **Upload your own material.** Tools that answer from documents you provide, like NotebookLM or projects in Claude and ChatGPT, tend to stay closer to your syllabus.
+- **Upload your own material.** Tools that answer from documents you provide, like Gemini Notebook (formerly NotebookLM) or projects in Claude and ChatGPT, tend to stay closer to your syllabus.
 
 ## Frequently asked questions
 

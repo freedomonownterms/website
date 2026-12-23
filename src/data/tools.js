@@ -52,12 +52,12 @@ export const tools = [
     featured: true,
   },
   {
-    name: 'NotebookLM',
+    name: 'Gemini Notebook',
     maker: 'Google',
     category: 'Research',
-    url: 'https://notebooklm.google.com',
+    url: 'https://notebook.google.com',
     pricing: 'Free + paid',
-    description: 'Upload your own documents and ask questions, get summaries, or generate audio overviews.',
+    description: 'Formerly NotebookLM. Upload your own documents and ask questions, get summaries, or generate audio overviews.',
     useCases: ['Study from your notes', 'Summarize PDFs', 'Turn documents into podcasts'],
   },
   {
