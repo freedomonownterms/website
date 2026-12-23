@@ -37,6 +37,7 @@ const toolLinks = {
   'best-free-ai-image-generators': ['/prompts/images/', 'Use the free image prompts'],
   'how-to-spot-ai-scams-and-deepfakes': ['/prompts/safety/', 'Use the free scam-checking prompts'],
   'how-ai-is-changing-weather-forecasting': ['/weather/', 'Try the free AI Weather Planner'],
+  'postgresql-work-mem': ['/courses/postgresql/memory/', 'Watch the free PostgreSQL memory lesson'],
   'chatgpt-vs-gemini-vs-claude': ['/tools/', 'Browse the AI tools directory'],
   'resume-with-no-experience-using-ai': ['/prompts/resumes/no-experience-yet/', 'Use the free “No experience yet” resume prompt'],
   'explain-career-gap-on-resume-with-ai': ['/prompts/resumes/explain-a-career-gap/', 'Use the free career gap prompt'],

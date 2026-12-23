@@ -1051,6 +1051,10 @@ export const courses = [
       {
         "n": 3,
         "slug": "memory",
+        "guide": [
+          "/guides/postgresql-work-mem/",
+          "Guide: how to set work_mem safely"
+        ],
         "youtubeId": "-ONEyXqA7M0",
         "uploaded": "2026-11-25T10:57:56Z",
         "seconds": 811,

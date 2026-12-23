@@ -90,6 +90,7 @@ const videoLd = {
         {prev ? <a href={`/courses/${c.slug}/${prev.slug}/`}>← Lesson {prev.n}: {prev.title}</a> : <span></span>}
         {next ? <a href={`/courses/${c.slug}/${next.slug}/`} class="next">Lesson {next.n}: {next.title} →</a> : <span class="muted">Lesson {l.n + 1} is coming soon. <a href={c.playlist} target="_blank" rel="noopener">Follow the series on YouTube ↗</a></span>}
       </div>
+      {l.guide && <p class="tool"><a href={l.guide[0]}>{l.guide[1]} →</a></p>}
       <p class="tool"><a href={`/courses/${c.slug}/`}>All lessons in the {c.title} →</a></p>
       <ShareButtons title={l.title} label="Found this useful? Share it" />
     </div>

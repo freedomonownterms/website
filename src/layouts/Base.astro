@@ -9,6 +9,7 @@ const {
   description = 'The latest AI news, the best AI tools, and practical guides to using them — on your own terms.',
   type = 'website',
   published,
+  modified,
   noindex = false,
   ogImage = '/og/default.png',
 } = Astro.props;
@@ -36,6 +37,7 @@ const jsonLd =
         url: canonical.href,
         image: image.href,
         ...(published && { datePublished: new Date(published).toISOString() }),
+        ...(modified && { dateModified: new Date(modified).toISOString() }),
         author: publisher,
         publisher,
       }

@@ -231,3 +231,14 @@ p { margin: 0 0 1em; }
   border-radius: 6px;
   font-size: 0.9em;
 }
+.prose pre {
+  margin: 1.2em 0;
+  padding: 14px 18px;
+  overflow-x: auto;
+  background: var(--surface) !important;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.prose pre code { background: none; padding: 0; border-radius: 0; }

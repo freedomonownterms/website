@@ -94,4 +94,4 @@ Trust it as a starting point, not a final answer. Ask for quotes and page number
 
 ## Keep learning
 
-Learn the basics of [writing better AI prompts](/guides/how-to-write-better-ai-prompts/), or see how to [turn your notes into flashcards and quizzes with AI](/guides/turn-notes-into-flashcards-and-quizzes-with-ai/).
+Learn the basics of [writing better AI prompts](/guides/how-to-write-better-ai-prompts/), or see how to [turn your notes into flashcards and quizzes with AI](/guides/turn-notes-into-flashcards-and-quizzes-with-ai/). Studying? Compare the [best free AI tools for students](/guides/best-free-ai-tools-for-students/).

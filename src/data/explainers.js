@@ -390,8 +390,26 @@ export const explainers = [
     "youtubeId": "K1NGnJju3wU",
     "uploaded": "2026-11-14T18:10:55Z",
     "seconds": 233,
-    "title": "How Nvidia's AI Chips Are Made: From Sand to Supercomputer",
-    "description": "How Nvidia's AI chips go from sand to supercomputer: design, ultra-pure silicon, wafers, printing with extreme ultraviolet light, testing, packaging and the data centre, explained simply with pictures.",
+    "title": "How Nvidia's AI Chips Are Made, and Who Really Makes Them",
+    "description": "Nvidia designs its AI chips but doesn't manufacture them: TSMC does, mostly in Taiwan. Follow the whole journey from sand to supercomputer, explained simply with pictures.",
+    "answers": [
+      [
+        "Does Nvidia manufacture its own chips?",
+        "No. Nvidia designs them, and other companies build them. Its AI chips are made by TSMC, the Taiwan Semiconductor Manufacturing Company. A company that designs chips without owning a factory is called fabless."
+      ],
+      [
+        "Where are Nvidia's AI chips made?",
+        "Mostly in Taiwan, in TSMC's factories. TSMC also makes some in Phoenix, Arizona, where the first Blackwell wafer produced in the US was shown in October 2025. Reports in 2026 said those Arizona chips were still sent to Taiwan for packaging, the step that joins the chip to its memory."
+      ],
+      [
+        "Why doesn't Nvidia build its own factory?",
+        "An advanced chip factory costs billions of dollars and takes years to build. By leaving that to TSMC, Nvidia can spend its money and effort on design and software."
+      ],
+      [
+        "How long does it take to make one?",
+        "About 4 to 6 months from a bare wafer to a tested, packaged chip, according to ASML, which makes the machines that print the smallest patterns."
+      ]
+    ],
     "topic": "Technology",
     "relatedHref": "/guides/",
     "relatedLabel": "Browse our AI guides",

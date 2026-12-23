@@ -50,6 +50,13 @@ const videoLd = {
     <p class="muted small watch">Prefer to read? The whole video is written out below, with its pictures. <a href={watch} target="_blank" rel="noopener">Watch on YouTube ↗</a></p>
     {e.note && <p class="note">{e.note}</p>}
 
+    {e.answers && (
+      <div class="answers">
+        <h2>Quick answers</h2>
+        {e.answers.map(([q, a]) => <><h3>{q}</h3><p>{a}</p></>)}
+      </div>
+    )}
+
     <div class="story">
       {e.sections.map((s) => (
         <section class="part">
@@ -108,6 +115,10 @@ const videoLd = {
   .small { font-size: 0.9rem; }
   .watch { margin: 12px 0 0; }
   .note { max-width: 760px; margin: 18px 0 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 8px; }
+  .answers { max-width: 760px; margin-top: 32px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+  .answers h2 { font-size: 1.25rem; margin: 0 0 14px; }
+  .answers h3 { font-size: 1.05rem; margin: 16px 0 4px; }
+  .answers p { margin: 0; color: var(--muted); line-height: 1.65; }
   .story { max-width: 760px; margin-top: 40px; }
   .part { margin-bottom: 44px; }
   .label { display: block; color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px; }

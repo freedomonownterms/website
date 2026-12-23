@@ -91,4 +91,4 @@ Check your school's rules first. Many allow AI for design and outlining but expe
 
 ## Keep learning
 
-Learn the basics of [writing better prompts](/guides/how-to-write-better-ai-prompts/), and see how to [summarise long documents with AI](/guides/how-to-summarise-pdfs-with-ai/) to research your topic faster.
+Learn the basics of [writing better prompts](/guides/how-to-write-better-ai-prompts/), and see how to [summarise long documents with AI](/guides/how-to-summarise-pdfs-with-ai/) to research your topic faster. For school projects, see the [free AI tools for students](/guides/best-free-ai-tools-for-students/) worth using.

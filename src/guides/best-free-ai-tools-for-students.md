@@ -1,14 +1,30 @@
 ---
-title: "The Best Free AI Tools for Students (2026)"
-description: The free AI tools actually worth using for studying, research, writing, maths and coding, what each one is best at, and how to use them without breaking your school's rules.
+title: "Best Free AI Tools for Students (2026): Study, Write and Research"
+description: The best free AI tools for students, compared by task, with what each free plan is good for, which ones work without an account, and which student offers to watch out for.
 date: 2026-11-03
+updated: 2026-12-23
 category: Students
-readTime: 5 min read
+readTime: 7 min read
 ---
 
-There are thousands of "AI tools for students" online, and most of them are thin wrappers around the same few AI models, with a paywall on top. You don't need them. A handful of free, well-known tools cover almost everything a student needs.
+**Short answer:** most students need just three free tools: one AI assistant (ChatGPT, Gemini or Claude), **Gemini Notebook** (the new name for NotebookLM) for studying from your own notes, and a flashcard app such as Anki.
 
-Here's our shortlist, grouped by what you need help with. All of these have a **free plan**, although free plans have usage limits and features change often, so check each tool's website for the current details. *Last reviewed: November 2026.*
+There are thousands of "AI tools for students" online, and many are thin wrappers around the same few AI models, with a paywall on top. The well-known tools below cover almost everything a student needs.
+
+## Free AI tools for students compared
+
+| You need… | Start with | Free for |
+|---|---|---|
+| A tutor for any subject | ChatGPT, Gemini or Claude (pick one) | Everyone |
+| To revise from your own slides and notes | Gemini Notebook (was NotebookLM) | Everyone |
+| To memorise lots of facts | AI-made flashcards in Anki | Everyone (the iPhone app is paid) |
+| To find sources for an essay | Perplexity, then check every source | Everyone |
+| Cleaner writing | Grammarly | Everyone |
+| To check maths answers | Wolfram\|Alpha | Everyone (full steps are paid) |
+| A presentation | Canva | Everyone |
+| Help learning to code | GitHub Student Developer Pack | Verified students |
+
+Free plans have usage limits, and features change often, so check each tool's website for the current details. *Last reviewed: December 2026.*
 
 ## AI assistants: your all-round tutor
 
@@ -32,8 +48,8 @@ Free and built into Windows and the Edge browser. It's a natural choice if your 
 
 ## Studying from your own material
 
-### NotebookLM
-A free Google tool that answers **only from the sources you upload**, such as lecture slides, PDFs, notes, websites or YouTube videos, and shows which source each answer came from. It can generate flashcards, quizzes, study guides and podcast-style audio overviews of your material.
+### Gemini Notebook (formerly NotebookLM)
+Google renamed NotebookLM to Gemini Notebook in July 2026. It's the same tool: it answers **only from the sources you upload**, such as lecture slides, PDFs, notes, websites or YouTube videos, and shows which source each answer came from. It can generate flashcards, quizzes, study guides and podcast-style audio overviews of your material.
 **Best for:** revising from your own course content. See our guide to [turning notes into flashcards and quizzes](/guides/turn-notes-into-flashcards-and-quizzes-with-ai/).
 
 ### Anki
@@ -76,20 +92,30 @@ Free design tool for presentations, posters and infographics, with AI features f
 Free for verified students. It bundles dozens of developer tools and services, including free access to **GitHub Copilot**, an AI coding assistant.
 **Best for:** computer science and anyone learning to code.
 
-## Which tools should you pick?
+## Free AI tools you can use without an account
 
-| If you need… | Start with |
-|---|---|
-| A tutor for any subject | ChatGPT, Gemini or Claude (pick one) |
-| To revise from your own slides and notes | NotebookLM |
-| To memorise lots of facts | AI-made flashcards in Anki |
-| To find sources for an essay | Perplexity, then check every source |
-| Cleaner writing | Grammarly |
-| To check maths answers | Wolfram\|Alpha |
-| A presentation | Canva |
-| Help learning to code | GitHub Student Developer Pack |
+Sometimes you just want a quick answer, without signing up for anything. **ChatGPT** and **Perplexity** have both let people ask questions in a web browser without logging in.
 
-**Most students need just three:** one AI assistant, NotebookLM, and a flashcard app.
+Expect a lighter version: you may reach a limit sooner, and your chats won't be saved. This can also change at any time, or differ by country. For regular studying, a free account is worth it, because you can go back to earlier chats.
+
+## Free AI study apps for your phone
+
+ChatGPT, Gemini, Claude, Copilot and Perplexity all have free phone apps. Two ways to use them well:
+
+- **Take a photo of a problem** and ask for a hint, not the answer: "Show me only the first step, then let me try."
+- **Practise out loud.** Use voice mode to explain a topic from memory, and ask the AI what you missed.
+
+## Student offers: free now, paid later?
+
+Some companies give students a paid plan free for a while. Read the small print first.
+
+**Google's student offer** is a good example. Eligible college students can get a year of a paid Google AI plan at no cost. In the United States that's Google AI Pro, and in many other countries it's Google AI Plus. Three things to know:
+
+- It must be claimed by **31 December 2026**.
+- You need to add a **payment method** when you sign up.
+- It **renews automatically** at the normal price unless you cancel before the free year ends.
+
+If you take an offer like this, set a reminder to cancel a week before it ends. You don't need it to study well: the free plans are enough for most students.
 
 ## Use them the right way
 
@@ -105,6 +131,15 @@ Yes, all have free plans that are enough for most students. Free plans have limi
 
 **Which free AI is best for students?**
 There's no single winner. ChatGPT, Gemini and Claude are all excellent. Try each for a week and keep the one that explains things in a way you like.
+
+**What happened to NotebookLM?**
+It's now called Gemini Notebook. Google changed the name in July 2026 and said existing notebooks and links would keep working.
+
+**Which free AI tools work without signing up?**
+ChatGPT and Perplexity have both answered questions without an account, with tighter limits. The rest generally need a free account.
+
+**Is there a free AI for school children?**
+Many AI tools have a minimum age, and some need a parent's permission. Check the tool's age rules and ask the school what it allows.
 
 **Do I need to pay for AI to get good grades?**
 No. How you use AI matters far more than which plan you're on.

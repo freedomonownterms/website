@@ -106,4 +106,4 @@ Yes. The assistants have different strengths, but a well-written prompt works we
 
 ## Put it into practice
 
-See these principles in action in our guides to [writing a resume with ChatGPT](/guides/how-to-write-a-resume-with-chatgpt/) and [studying with AI](/guides/how-to-use-chatgpt-to-study/), or download our free **[AI Career Kit](/shop/ai-career-kit/)**: 75 ready-made prompts built on this formula.
+See these principles in action in our guides to [writing a resume with ChatGPT](/guides/how-to-write-a-resume-with-chatgpt/) and [studying with AI](/guides/how-to-use-chatgpt-to-study/), or download our free **[AI Career Kit](/shop/ai-career-kit/)**: 75 ready-made prompts built on this formula. Not sure which AI to use? See our list of [free AI tools for students](/guides/best-free-ai-tools-for-students/).
